@@ -261,6 +261,12 @@ export const componentes: Record<string, string> = {
   'Este aparelho': 'Este dispositivo',
   'Depois de entrar uma vez com internet, você entra sem sinal com a mesma senha, e o que anotar fica guardado até o sinal voltar. “Sair” no menu mantém isso. Num aparelho emprestado, apague tudo.': 'Después de ingresar una vez con internet, usted ingresa sin señal con la misma contraseña, y lo que anote queda guardado hasta que vuelva la señal. “Salir” en el menú mantiene esto. En un dispositivo prestado, borre todo.',
   'Sair e apagar os dados deste aparelho': 'Salir y borrar los datos de este dispositivo',
+  'Segurança da conta': 'Seguridad de la cuenta',
+  'Perdeu o celular ou acha que alguém entrou com a sua senha? Saia de todos os aparelhos. Trocar a senha também derruba as outras sessões.': '¿Perdió el celular o cree que alguien ingresó con su contraseña? Salga de todos los dispositivos. Cambiar la contraseña también cierra las otras sesiones.',
+  'Sair de todos os aparelhos': 'Salir de todos los dispositivos',
+  'Sair de todos os aparelhos?': '¿Salir de todos los dispositivos?',
+  'Você sai deste aparelho e de qualquer outro celular ou computador em que entrou. Para voltar, entre de novo com a sua senha. Se acha que alguém sabe a sua senha, troque-a também.': 'Usted sale de este dispositivo y de cualquier otro celular o computadora en que ingresó. Para volver, ingrese de nuevo con su contraseña. Si cree que alguien sabe su contraseña, cámbiela también.',
+  'Sair de todos': 'Salir de todos',
 
   // Configuração inicial do administrador (/setup)
   'Verificando...': 'Verificando...',

@@ -20,7 +20,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   const user = await prisma.user.findUnique({ where: { id }, select: { id: true, email: true, phone: true, role: true, vendorId: true } })
   if (!user) return notFound('Conta não encontrada')
 
-  const data: { name?: string; email?: string | null; phone?: string | null; password?: string } = {}
+  const data: { name?: string; email?: string | null; phone?: string | null; password?: string; failedLogins?: number; lockedUntil?: null; sessionsValidAfter?: Date } = {}
   if (body.name !== undefined) {
     if (typeof body.name !== 'string' || !body.name.trim()) return fail('Informe o nome')
     data.name = body.name.trim()
@@ -37,6 +37,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (body.password !== undefined && body.password !== '') {
     if (typeof body.password !== 'string' || body.password.length < 6) return fail('A nova senha deve ter pelo menos 6 caracteres')
     data.password = await hashPassword(body.password)
+    // Senha nova: derruba as sessões abertas com a antiga e libera a conta se estava bloqueada por senhas erradas
+    Object.assign(data, { failedLogins: 0, lockedUntil: null, sessionsValidAfter: new Date() })
   }
   if (!Object.keys(data).length) return fail('Nada para alterar')
 

@@ -3,7 +3,7 @@ import { Avatar, pickAvatar } from '@/ui/avatar'
 import { useState } from 'react'
 import { Alert, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { api, HttpError, NetworkError } from '@/api/client'
+import { api, HttpError, NetworkError, setAuth } from '@/api/client'
 import { useFarmId, useSession } from '@/auth/session'
 import { getCache, setCache } from '@/db'
 import { useLive } from '@/db/events'
@@ -94,7 +94,9 @@ export default function Perfil() {
 
     setSaving(true)
     try {
-      await api('/api/perfil', { method: 'PATCH', body: { ...contact, ...(password ? { password } : {}), ...(currentPassword ? { currentPassword } : {}) } })
+      const res = await api<{ token?: string }>('/api/perfil', { method: 'PATCH', body: { ...contact, ...(password ? { password } : {}), ...(currentPassword ? { currentPassword } : {}) } })
+      // Senha nova derruba as sessões antigas no servidor; este aparelho segue com o token novo que veio na resposta
+      if (res?.token) setAuth({ token: res.token })
       setCache('perfil', updated)
       await refresh()
       setPassword(''); setConfirmation(''); setCurrentPassword('')
@@ -111,6 +113,24 @@ export default function Perfil() {
     Alert.alert(t('Sair e apagar os dados deste aparelho?'), aviso + t('Apaga as anotações guardadas e o que ainda não foi enviado. Só faça isso com internet e com tudo enviado.'), [
       { text: t('Cancelar'), style: 'cancel' },
       { text: t('Sair e apagar'), style: 'destructive', onPress: async () => { await logout(); router.replace('/login') } },
+    ])
+  }
+
+  // Celular perdido, senha usada por outra pessoa: derruba a sessão em todos os aparelhos (site e app), este inclusive
+  function logoutEverywhere() {
+    const aviso = sync.pending > 0 ? t('Há {n} registro(s) ainda não enviados ao servidor. Se sair agora, eles serão perdidos.', { n: sync.pending }) + ' ' : ''
+    Alert.alert(t('Sair de todos os aparelhos?'), aviso + t('Você sai deste aparelho e de qualquer outro celular ou computador em que entrou. Para voltar, entre de novo com a sua senha. Se acha que alguém sabe a sua senha, troque-a também.'), [
+      { text: t('Cancelar'), style: 'cancel' },
+      { text: t('Sair de todos'), style: 'destructive', onPress: async () => {
+        try {
+          await api('/api/auth/logout?todos=1', { method: 'POST' })
+        } catch (e) {
+          setError(e instanceof HttpError ? t(e.message) : t('Sem internet. Esta ação precisa de conexão; tente de novo quando o sinal voltar.'))
+          return
+        }
+        await logout()
+        router.replace('/login')
+      } },
     ])
   }
 
@@ -171,6 +191,10 @@ export default function Perfil() {
         {error ? <Notice tone="red" text={error} /> : null}
         {success ? <Notice tone={!sync.online ? 'amber' : 'green'} text={success} /> : null}
         <Button label={t('Salvar alterações')} onPress={() => void save()} loading={saving} />
+        <Muted style={{ marginTop: space.lg, marginBottom: space.sm }}>
+          {t('Perdeu o celular ou acha que alguém entrou com a sua senha? Saia de todos os aparelhos. Trocar a senha também derruba as outras sessões.')}
+        </Muted>
+        <Button label={t('Sair de todos os aparelhos')} icon="log-out-outline" variant="secondary" disabled={!sync.online} onPress={logoutEverywhere} />
       </Card>
       <Card>
         {section('Este aparelho', 'phone-portrait-outline', 'red')}

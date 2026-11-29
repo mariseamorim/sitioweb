@@ -89,6 +89,11 @@ model User {
   vetProfile       VetProfile? // preenchido quando a conta é de veterinário consultor
   /// Conta da demonstração do veterinário (sem login, apagada em 24 h; fora das listas do administrador)
   isDemo           Boolean       @default(false)
+  /// Senha errada em sequência: com 5, a conta fica bloqueada para login por 15 minutos (lockedUntil)
+  failedLogins     Int           @default(0)
+  lockedUntil      DateTime?
+  /// Sessões emitidas antes desta data deixam de valer (troca de senha, "Sair de todos os aparelhos")
+  sessionsValidAfter DateTime?
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
 

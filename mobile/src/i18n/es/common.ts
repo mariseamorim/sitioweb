@@ -121,6 +121,7 @@ export const common: Record<string, string> = {
   'Não foi possível entrar': 'No fue posible ingresar',
   'E-mail ou senha incorretos': 'Correo o contraseña incorrectos',
   'Telefone ou senha incorretos': 'Teléfono o contraseña incorrectos',
+  'Muitas tentativas com senha errada. Espere 15 minutos e tente de novo.': 'Demasiados intentos con contraseña incorrecta. Espere 15 minutos e intente de nuevo.',
   'Sem conexão': 'Sin conexión',
   'Tempo esgotado': 'Tiempo agotado',
   'Use a mesma conta do site www.anotaaiagro.com.br. Para criar uma conta ou entrar com Google, use o site.': 'Use la misma cuenta del sitio www.anotaaiagro.com.br. Para crear una cuenta o ingresar con Google, use el sitio.',
