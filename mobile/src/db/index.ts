@@ -1,9 +1,81 @@
 // Banco local (SQLite) com cópia dos dados da propriedade e a fila de envio (outbox).
 // As colunas têm os mesmos nomes dos campos da API, então uma linha do banco é o mesmo objeto que o servidor devolve.
 // Campos aninhados (listas, objetos) ficam como JSON na coluna; use parseJson() ao ler.
+import * as Crypto from 'expo-crypto'
+import { File, Paths } from 'expo-file-system'
+import * as SecureStore from 'expo-secure-store'
 import * as SQLite from 'expo-sqlite'
 
-export const db = SQLite.openDatabaseSync('anotaai.db')
+// ── Banco criptografado (SQLCipher, AES-256) ─────────────────────────────────────────────────────────────
+// A chave (32 bytes aleatórios) é criada no primeiro uso e fica no cofre do Android (SecureStore, Keystore), nunca no
+// banco nem no código. Sem ela o arquivo do banco é ilegível, mesmo copiado do aparelho. O backup do Android está
+// desligado (app.json allowBackup: false): um banco restaurado em outro aparelho não teria a chave.
+const DB_NAME = 'anotaai-seguro.db'
+/** Banco das versões até 1.8.2, sem criptografia: copiado para o novo na primeira abertura e apagado */
+const PLAIN_DB = 'anotaai.db'
+const KEY_DB = 'anotaai_db_key'
+
+const toHex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+const exists = (name: string) => { try { return new File(Paths.document, 'SQLite', name).exists } catch { return false } }
+
+/** Chave do banco guardada no cofre; null se o cofre não funciona neste aparelho */
+function databaseKey(): string | null {
+  try {
+    const saved = SecureStore.getItem(KEY_DB)
+    if (saved && /^[0-9a-f]{64}$/.test(saved)) return saved
+    const key = toHex(Crypto.getRandomBytes(32))
+    SecureStore.setItem(KEY_DB, key)
+    return SecureStore.getItem(KEY_DB) === key ? key : null
+  } catch {
+    return null
+  }
+}
+
+/** Chave crua (sem derivar de senha): abre na hora, sem os ~0,5 s do PBKDF2 do SQLCipher em celular simples */
+const keyPragma = (key: string) => `"x'${key}'"`
+
+/** O banco abriu com esta chave? (chave errada: "file is not a database" ao ler) */
+function readable(database: SQLite.SQLiteDatabase) {
+  try { database.getFirstSync('SELECT count(*) AS n FROM sqlite_master'); return true } catch { return false }
+}
+
+/**
+ * Copia o banco antigo (texto puro) para o criptografado e apaga o antigo. Se o app fechar no meio, o antigo ainda
+ * existe e a cópia é refeita do zero na próxima abertura: a fila do que não foi enviado não se perde.
+ */
+function migratePlain(key: string) {
+  if (!exists(PLAIN_DB)) return
+  if (exists(DB_NAME)) SQLite.deleteDatabaseSync(DB_NAME)
+  const plain = SQLite.openDatabaseSync(PLAIN_DB)
+  try {
+    plain.execSync(`ATTACH DATABASE '${SQLite.defaultDatabaseDirectory}/${DB_NAME}' AS seguro KEY ${keyPragma(key)}`)
+    plain.getFirstSync("SELECT sqlcipher_export('seguro')")
+    plain.execSync('DETACH DATABASE seguro')
+  } finally {
+    plain.closeSync()
+  }
+  SQLite.deleteDatabaseSync(PLAIN_DB)
+}
+
+function openDatabase(): SQLite.SQLiteDatabase {
+  const key = databaseKey()
+  // Cofre indisponível (raro): segue com o banco sem criptografia para o app não parar de funcionar
+  if (!key) return SQLite.openDatabaseSync(PLAIN_DB)
+  try { migratePlain(key) } catch (e) { console.warn('banco: não migrou para o criptografado', e) }
+  if (exists(PLAIN_DB)) return SQLite.openDatabaseSync(PLAIN_DB) // a cópia falhou: usa o antigo e tenta na próxima vez
+  let database = SQLite.openDatabaseSync(DB_NAME)
+  database.execSync(`PRAGMA key = ${keyPragma(key)}`)
+  if (!readable(database)) {
+    // Chave perdida (cofre do Android recriado): o banco é só uma cópia do servidor, começa de novo e baixa tudo
+    database.closeSync()
+    SQLite.deleteDatabaseSync(DB_NAME)
+    database = SQLite.openDatabaseSync(DB_NAME)
+    database.execSync(`PRAGMA key = ${keyPragma(key)}`)
+  }
+  return database
+}
+
+export const db = openDatabase()
 
 export type Row = Record<string, unknown>
 

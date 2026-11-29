@@ -57,7 +57,47 @@ const withPWA = (require("next-pwa") as any)({
   },
 });
 
+// Cabeçalhos de segurança de todas as respostas (site, PWA e API).
+const isProd = process.env.NODE_ENV === "production";
+// CSP em vigor: só o que não arrisca quebrar a voz, o OCR e as fotos. Ninguém embute o site em outra página
+// (frame-ancestors), plugins ficam desligados, <base> e formulários não apontam para fora e, no ar, todo pedido vai por HTTPS.
+const CSP_ENFORCED = [
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self' https://accounts.google.com",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+// CSP completa em observação (só registra em /api/csp-report, não bloqueia): scripts, conexões e workers só do próprio site.
+// A voz roda o script baixado como blob: e o OCR/voz usam WebAssembly. Depois de conferir os registros, passa a valer.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${isProd ? "" : " 'unsafe-eval'"}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' blob: data:",
+  "worker-src 'self' blob:",
+  "media-src 'self' blob: data:",
+  "manifest-src 'self'",
+  "report-uri /api/csp-report",
+].join("; ");
+const SECURITY_HEADERS = [
+  { key: "Content-Security-Policy", value: CSP_ENFORCED },
+  { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
+  // Navegador só fala com o site por HTTPS por 2 anos, mesmo se a pessoa digitar http://
+  ...(isProd ? [{ key: "Strict-Transport-Security", value: "max-age=63072000" }] : []),
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Câmera, microfone (voz) e localização só para o próprio site; o resto desligado
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), bluetooth=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+];
+
 const nextConfig: NextConfig = {
+  // Não anuncia o Next.js no cabeçalho X-Powered-By
+  poweredByHeader: false,
   // O next-pwa só funciona com webpack (usado no build). No `next dev` com Turbopack, esta linha evita o erro de configuração.
   turbopack: {},
   distDir: process.env.NEXT_DIST_DIR || ".next",
@@ -65,7 +105,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
-    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }] }];
+    return [
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }] },
+      { source: "/:path*", headers: SECURITY_HEADERS },
+    ];
   },
 };
 

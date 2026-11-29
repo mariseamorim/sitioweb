@@ -7,7 +7,7 @@ import { GoogleLoginButton, GOOGLE_ERRORS } from '@/components/GoogleLoginButton
 import { homeForRole } from '@/lib/organizations'
 import { maskPhone } from '@/lib/masks'
 import { useDialog } from '@/components/DialogProvider'
-import { wipeDevice } from '@/lib/offlineUnlock'
+import { logoutKeepingDevice, wipeDevice } from '@/lib/offlineUnlock'
 import { cachedGet, fetchWithTimeout } from '@/lib/offlineData'
 import { PasswordInput } from '@/components/PasswordInput'
 import { useT } from '@/lib/i18n'
@@ -94,6 +94,15 @@ export function ProfileForm() {
     window.location.href = '/login'
   }
 
+  // Celular perdido, senha usada por outra pessoa: derruba a sessão em todos os aparelhos (site e app), este inclusive
+  async function logoutEverywhere() {
+    if (!(await confirm({ title: t('Sair de todos os aparelhos?'), message: t('Você sai deste aparelho e de qualquer outro celular ou computador em que entrou. Para voltar, entre de novo com a sua senha. Se acha que alguém sabe a sua senha, troque-a também.'), confirmLabel: t('Sair de todos') }))) return
+    const res = await fetchWithTimeout('/api/auth/logout?todos=1', { method: 'POST' }).catch(() => null)
+    if (!res?.ok) { setError(t('Sem internet. Esta ação precisa de conexão; tente de novo quando o sinal voltar.')); return }
+    logoutKeepingDevice()
+    window.location.href = '/login'
+  }
+
   const home = homeForRole(profile?.role)
   const input = 'mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-green-600'
   return <div className="mx-auto w-full max-w-xl px-4 py-6">
@@ -156,6 +165,11 @@ export function ProfileForm() {
       <h2 className="font-semibold">{t('Este aparelho')}</h2>
       <p className="mt-1 text-sm text-gray-600">{t('Depois de entrar uma vez com internet, você entra sem sinal com a mesma senha, e o que anotar fica guardado até o sinal voltar. “Sair” no menu mantém isso. Num aparelho emprestado, apague tudo.')}</p>
       <button type="button" onClick={() => void wipeAndLogout()} className="mt-3 rounded-lg border border-red-300 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50">{t('Sair e apagar os dados deste aparelho')}</button>
+    </section>}
+    {profile && !fromCache && <section className="mt-6 rounded-xl border border-gray-200 bg-white p-5">
+      <h2 className="font-semibold">{t('Segurança da conta')}</h2>
+      <p className="mt-1 text-sm text-gray-600">{t('Perdeu o celular ou acha que alguém entrou com a sua senha? Saia de todos os aparelhos. Trocar a senha também derruba as outras sessões.')}</p>
+      <button type="button" onClick={() => void logoutEverywhere()} className="mt-3 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-800 hover:bg-gray-50">{t('Sair de todos os aparelhos')}</button>
     </section>}
   </div>
 }

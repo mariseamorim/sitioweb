@@ -77,18 +77,32 @@ function parseSessionToken(token: string | undefined): { userId: string; expires
   return { userId, expires: Number(expires) }
 }
 
-function readSessionToken(token: string | undefined): string | null {
-  return parseSessionToken(token)?.userId ?? null
+/** Quando o token foi emitido (ou renovado): o prazo menos os 90 dias */
+const issuedAtOf = (session: { expires: number }) => session.expires - SESSION_MAX_AGE * 1000
+
+/** A sessão foi derrubada? (emitida antes da troca de senha ou do "Sair de todos os aparelhos") */
+export function isRevoked(session: { expires: number }, validAfter: Date | null | undefined): boolean {
+  return !!validAfter && issuedAtOf(session) < validAfter.getTime()
 }
 
-/** Renova a sessão (mais 90 dias) se ela foi emitida ou renovada há mais de um dia. */
+/** Renova a sessão (mais 90 dias) se ela foi emitida ou renovada há mais de um dia e não foi derrubada. */
 export async function renewSession(response: NextResponse) {
   const cookieStore = await cookies()
   const session = parseSessionToken(cookieStore.get(SESSION_COOKIE)?.value)
   if (!session) return response
-  const issuedAt = session.expires - SESSION_MAX_AGE * 1000
-  if (Date.now() - issuedAt > SESSION_RENEW_AFTER * 1000) setSessionCookie(response, session.userId)
+  if (Date.now() - issuedAtOf(session) > SESSION_RENEW_AFTER * 1000) {
+    const user = await prisma.user.findUnique({ where: { id: session.userId }, select: { sessionsValidAfter: true } })
+    if (user && !isRevoked(session, user.sessionsValidAfter)) setSessionCookie(response, session.userId)
+  }
   return response
+}
+
+/**
+ * Derruba todas as sessões da pessoa (site e app, em qualquer aparelho). Quem pediu continua dentro: devolva a
+ * resposta com setSessionCookie (site) ou um token novo (app), emitidos depois desta chamada.
+ */
+export async function revokeSessions(userId: string) {
+  await prisma.user.update({ where: { id: userId }, data: { sessionsValidAfter: new Date() } })
 }
 
 export function setSessionCookie(response: NextResponse, userId: string) {
@@ -136,14 +150,16 @@ async function bearerToken(): Promise<string | undefined> {
 
 export async function getSessionUser(): Promise<SessionUser | null> {
   const cookieStore = await cookies()
-  const userId = readSessionToken(cookieStore.get(SESSION_COOKIE)?.value) ?? readSessionToken(await bearerToken())
-  if (!userId) return null
+  const session = parseSessionToken(cookieStore.get(SESSION_COOKIE)?.value) ?? parseSessionToken(await bearerToken())
+  if (!session) return null
 
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { id: true, name: true, email: true, phone: true, role: true, permissions: true, farmId: true, vendorId: true, organizationId: true, isDemo: true },
+  const found = await prisma.user.findUnique({
+    where: { id: session.userId },
+    select: { id: true, name: true, email: true, phone: true, role: true, permissions: true, farmId: true, vendorId: true, organizationId: true, isDemo: true, sessionsValidAfter: true },
   })
-  if (!user) return null
+  if (!found || isRevoked(session, found.sessionsValidAfter)) return null
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { sessionsValidAfter, ...user } = found
 
   // Admin: a propriedade aberta vem do cookie (site) ou do cabeçalho X-Active-Farm (app Android)
   const effectiveFarmId = user.role === 'admin'

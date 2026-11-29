@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
-import { getSessionUser, hashPassword, verifyPassword } from '@/lib/auth'
+import { createSessionToken, getSessionUser, hashPassword, setSessionCookie, verifyPassword } from '@/lib/auth'
 import { validateContact } from '@/lib/identity'
 import { contactInUse } from '@/lib/registration'
 
@@ -68,13 +68,19 @@ export async function PATCH(request: NextRequest) {
   try {
     const password = body.password ? await hashPassword(body.password) : undefined
     await prisma.$transaction(async tx => {
-      await tx.user.update({ where: { id: me.id }, data: { name, email, phone, ...(password ? { password } : {}) } })
+      // Senha nova derruba as sessões abertas com a antiga (outro aparelho, alguém que sabia a senha)
+      await tx.user.update({ where: { id: me.id }, data: { name, email, phone, ...(password ? { password, sessionsValidAfter: new Date() } : {}) } })
       if (user.role === 'fornecedor' && user.vendorId) {
         await tx.vendor.update({ where: { id: user.vendorId }, data: { ...vendorData, contactName: name, email } as Prisma.VendorUpdateInput })
       }
       for (const point of points) await tx.milkPoint.updateMany({ where: { id: point.id, ownerId: me.id }, data: { name: point.name, kind: point.kind } })
     })
-    return NextResponse.json({ success: true })
+    if (!password) return NextResponse.json({ success: true })
+    // Quem trocou a senha continua dentro, com uma sessão nova: cookie (site) ou token no corpo (app)
+    const mobile = request.headers.get('x-anota-client') === 'mobile'
+    const response = NextResponse.json({ success: true, ...(mobile ? { token: createSessionToken(me.id) } : {}) })
+    setSessionCookie(response, me.id)
+    return response
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return NextResponse.json({ error: 'E-mail ou telefone já cadastrado' }, { status: 409 })
     return NextResponse.json({ error: 'Não foi possível salvar o cadastro' }, { status: 500 })

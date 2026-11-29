@@ -27,6 +27,8 @@ export const auth: Record<string, string> = {
   'Informe o e-mail ou o telefone e a senha': 'Ingrese el correo o el teléfono y la contraseña',
   'E-mail ou senha incorretos': 'Correo o contraseña incorrectos',
   'Telefone ou senha incorretos': 'Teléfono o contraseña incorrectos',
+  'Muitas tentativas com senha errada. Espere 15 minutos e tente de novo.': 'Demasiados intentos con contraseña incorrecta. Espere 15 minutos e intente de nuevo.',
+  'Dados inválidos': 'Datos inválidos',
   // Login com Google
   'O login Google ainda não foi configurado. Você pode entrar com e-mail e senha.': 'El inicio de sesión con Google todavía no fue configurado. Puede ingresar con correo y contraseña.',
   'A tentativa de login expirou. Tente novamente.': 'El intento de inicio de sesión expiró. Intente nuevamente.',
