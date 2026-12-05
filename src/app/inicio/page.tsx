@@ -6,6 +6,7 @@ import { AnimalIcon, LeiteIcon, TratamentoIcon, FinanceiroIcon, EstoqueIcon, Pai
 import { LandingHeader } from '@/components/LandingHeader'
 import { ContactForm } from '@/components/ContactForm'
 import { AudienceSection, FaqSection, PlansSection } from './sections'
+import { PLAY_STORE_URL } from '@/lib/appLinks'
 import './landing.css'
 
 export const metadata: Metadata = {
@@ -47,6 +48,8 @@ const JSON_LD = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Android, Web',
       url: 'https://www.anotaaiagro.com.br/inicio',
+      installUrl: PLAY_STORE_URL,
+      downloadUrl: PLAY_STORE_URL,
       description:
         'Aplicativo e sistema web para gestão rural de sítios e fazendas: produção de leite, rebanho, recria, engorda, reprodução, vacinas, financeiro e estoque offline.',
       offers: {
@@ -83,7 +86,7 @@ export default function LandingPage() {
       <p className="landing-eyebrow">Anota Aí Leite · Grátis para sempre</p>
       <h1>Anote o leite do dia.<br /><em>Confira os litros</em><br />com o motorista.</h1>
       <p className="hero-description">Guarde suas anotações no celular, acompanhe o total e confira a folha do motorista. As anotações funcionam mesmo sem internet.</p>
-      <div className="landing-actions"><a className="landing-button button-sage" href="#experimentar">Experimentar sem cadastro <SetaDireitaIcon /></a><Link className="landing-button button-outline" href="/lite/cadastro">Começar grátis <SetaDireitaIcon /></Link></div><p className="mt-4 text-sm text-green-100">Sem cartão. Sem precisar cadastrar o rebanho.</p>
+      <div className="landing-actions"><a className="landing-button button-sage" href="#experimentar">Experimentar sem cadastro <SetaDireitaIcon /></a><Link className="landing-button button-outline" href="/lite/cadastro">Começar grátis <SetaDireitaIcon /></Link></div><p className="mt-4 text-sm text-green-100">Sem cartão. Sem precisar cadastrar o rebanho.</p><a className="hero-play-link" href={PLAY_STORE_URL} target="_blank" rel="noopener"><PlayIcon />Baixe o app para Android no Google Play</a>
     </div><div className="hero-phone landing-container" aria-hidden="true"><Image src="/landing/lite.webp" alt="" width={780} height={1688} priority sizes="300px" /></div><div className="hero-caption landing-container">Do leite anotado ao total que você tem para conferir.</div></section>
     <MilkDemo />
     <section id="recursos" className="landing-section landing-container">
@@ -105,11 +108,16 @@ export default function LandingPage() {
       <div><p className="landing-eyebrow">Fale conosco</p><h2 id="contact-title">Conheça o Anota Aí Agro na prática.</h2><p className="contact-description">Quer tirar uma dúvida ou entender como o sistema pode ajudar na sua propriedade? Fale com a gente ou solicite uma demonstração. Combinamos por e-mail o melhor dia e horário para você.</p></div>
       <ContactForm />
     </section>
-    <section id="comecar" className="landing-cta"><div className="landing-container"><div><p className="landing-eyebrow">Pronto para simplificar?</p><h2>Comece anotando o leite de hoje.</h2></div><Link href="/lite/cadastro" className="landing-button button-dark">Começar grátis <SetaDireitaIcon /></Link></div></section>
+    <section id="comecar" className="landing-cta"><div className="landing-container"><div><p className="landing-eyebrow">Pronto para simplificar?</p><h2>Comece anotando o leite de hoje.</h2></div><div className="cta-actions"><Link href="/lite/cadastro" className="landing-button button-dark">Começar grátis <SetaDireitaIcon /></Link><a href={PLAY_STORE_URL} target="_blank" rel="noopener" className="landing-button button-play"><PlayIcon />Baixar no Google Play</a></div></div></section>
     <footer className="landing-footer landing-container">
       <div className="footer-brand"><a href="#inicio" className="landing-brand"><Image src="/anota-ai-agro-logo.png" width={1632} height={473} sizes="144px" alt="Anota Aí Agro" className="landing-brand-logo" /></a><p>Gestão rural simples, de verdade.</p></div>
-      <nav className="footer-links" aria-label="Rodapé"><Link href="/login">Entrar no sistema</Link><Link href="/ajuda">Ajuda e suporte</Link><Link href="/privacidade">Privacidade</Link><a href="#contato">Fale conosco</a></nav>
+      <nav className="footer-links" aria-label="Rodapé"><Link href="/login">Entrar no sistema</Link><Link href="/ajuda">Ajuda e suporte</Link><Link href="/privacidade">Privacidade</Link><a href={PLAY_STORE_URL} target="_blank" rel="noopener">App para Android</a><a href="#contato">Fale conosco</a></nav>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Anota Aí Agro</span><a href="mailto:anotaaiagro@gmail.com">anotaaiagro@gmail.com</a></div>
     </footer>
   </main>
+}
+
+// Triângulo de "tocar", só para indicar a loja de apps (sem usar a marca do Google)
+function PlayIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
 }

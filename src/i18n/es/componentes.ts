@@ -69,6 +69,7 @@ export const componentes: Record<string, string> = {
 
   // Instalar o app
   'Instalar o app no celular': 'Instalar la app en el celular',
+  'Baixar o app no Google Play': 'Descargar la app en Google Play',
   'No Safari, toque em': 'En Safari, toque',
   'Compartilhar': 'Compartir',
   '(o quadrado com a seta para cima) e depois em': '(el cuadrado con la flecha hacia arriba) y después',

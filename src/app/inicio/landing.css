@@ -113,3 +113,10 @@
 /* Topo: a tela do app no celular ao lado do texto (só no computador) */
 .hero-phone{display:none}
 @media(min-width:1200px){.landing-hero{position:relative}.hero-content h1{max-width:640px}.hero-description{max-width:470px}.hero-phone{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}.hero-phone img{position:absolute;right:4%;top:110px;width:280px;height:auto;border-radius:34px;box-shadow:0 24px 60px #00000059;border:8px solid #0f2419}}
+/* Link da Play Store: discreto no topo, botão no convite final */
+.hero-play-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:15px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hero-play-link:hover{color:#c6d39b}
+.cta-actions{display:flex;flex-wrap:wrap;gap:14px}
+.button-play{border:1px solid var(--forest);color:var(--forest);gap:10px}
+.button-play:hover{background:#ffffff80}
+@media(max-width:420px){.cta-actions{width:100%;flex-direction:column}.cta-actions .landing-button{width:100%}}
