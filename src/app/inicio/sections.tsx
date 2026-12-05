@@ -68,38 +68,42 @@ export function AudienceSection() {
   )
 }
 
-// Planos sem preço na página (valores combinados conforme o tamanho). Cada cartão diz para quem é (perfil de cliente
-// ideal) e a mudança que traz, antes da lista de funções. O teste de 15 dias é só promessa da página: o sistema não cobra nem bloqueia.
+// Planos sem preço na página (valores combinados conforme o tamanho). Em cima, os dois planos do produtor, com a
+// etiqueta de perfil de cliente (ICP) e a lista de funções ao lado; embaixo, a faixa dos planos para empresas e parceiros.
+// O teste de 15 dias é só promessa da página: o sistema não cobra nem bloqueia.
 const PLANS = [
   {
-    name: 'Anota Aí Leite', price: 'Grátis', note: '', badge: '',
-    forWho: 'Pequeno produtor que vende leite para o laticínio e anota no caderno, e o motorista que faz a própria rota.',
-    text: 'Saiba quanto leite entregou e quanto tem a receber, sem depender do papel do motorista.',
-    items: ['Leite do dia no celular', 'Funciona sem internet', 'Anotação por voz', 'Histórico e valor a receber', 'Conferir a folha do motorista'],
+    name: 'Anota Aí Leite', tag: 'Para pequeno produtor', price: 'Grátis', note: 'Para quem vende leite ao laticínio', badge: '',
+    text: 'Saiba quanto leite entregou e quanto tem a receber, direto pelo celular, sem depender do papel.',
+    items: ['Leite do dia no celular', 'Funciona sem internet', 'Anotação por voz', 'Histórico e valor a receber', 'Conferência da folha do motorista'],
     cta: 'Começar grátis', href: '/lite/cadastro', highlight: false,
   },
   {
-    name: 'Completo', price: 'Sob consulta', note: 'conforme o tamanho do rebanho', badge: '15 dias grátis',
-    forWho: 'Sítio ou fazenda de leite ou de corte, com equipe, que hoje controla rebanho e contas no caderno ou em planilha.',
-    text: 'Saiba o que cada animal produz, o que está para vencer e quanto a propriedade está ganhando, com toda a equipe anotando no mesmo lugar.',
+    name: 'Completo', tag: 'Para sítio e fazenda', price: '15 dias grátis', note: 'Depois, sob consulta conforme o tamanho do rebanho', badge: 'Recomendado',
+    text: 'Tudo o que cada animal produz, saúde, reprodução, financeiro e equipe no mesmo lugar.',
     items: ['Usuários sem limite', 'Rebanho, leite, saúde e reprodução', 'Financeiro, estoque e relatórios', 'Ofertas de fornecedores'],
     cta: 'Testar 15 dias grátis', href: '/cadastro', highlight: true,
   },
+]
+
+const PARTNERS = [
   {
-    name: 'Laticínio', price: 'Sob consulta', note: 'conforme o tamanho', badge: '',
-    forWho: 'Laticínio ou associação que recebe leite de vários produtores, com motoristas fazendo as rotas.',
-    text: 'Saiba de cada litro coletado, do sítio até a plataforma, e encontre a diferença antes que ela vire prejuízo.',
-    items: ['Motoristas sem custo extra', 'Pontos de coleta e rotas', 'Pendências do dia', 'Recebido comparado com o coletado'],
-    cta: 'Fale com a gente', href: '#contato', highlight: false,
+    name: 'Laticínio', tag: 'Para empresas', note: 'Sob consulta conforme o volume',
+    text: 'Rotas, coleta do leite do sítio até a plataforma e controle dos motoristas, sem custo extra por motorista.',
+    cta: 'Fale com a gente', href: '#contato',
   },
   {
-    name: 'Veterinário', price: 'Sob consulta', note: 'conforme o número de propriedades', badge: '',
-    forWho: 'Veterinário ou consultor técnico que atende várias propriedades de leite ou de corte e faz visitas de manejo e reprodução.',
-    text: 'Acompanhe todas as propriedades que você atende num só painel e chegue à visita sabendo o que precisa ser feito em cada uma.',
-    items: ['Painel com todas as propriedades', 'Agenda de manejos e visitas', 'Diagnóstico de prenhez em lote', 'Índices reprodutivos e relatório de visita', 'Bloqueio de consanguinidade'],
-    cta: 'Sou veterinário', href: '/veterinario/cadastro', highlight: false,
+    name: 'Veterinário', tag: 'Para profissionais', note: 'Sob consulta por propriedade',
+    text: 'Painel com todas as propriedades que você atende, agenda de visitas, diagnóstico de prenhez e relatórios.',
+    cta: 'Sou veterinário', href: '/veterinario/cadastro',
   },
 ]
+
+function PlanLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  return href.startsWith('#')
+    ? <a href={href} className={className}>{children}</a>
+    : <Link href={href} className={className}>{children}</Link>
+}
 
 export function PlansSection() {
   return (
@@ -115,23 +119,41 @@ export function PlansSection() {
         <div className="plans-grid">
           {PLANS.map((p) => (
             <article key={p.name} className={`plan-card${p.highlight ? ' plan-highlight' : ''}`}>
-              {p.badge && <span className="plan-badge">{p.badge}</span>}
-              <h3>{p.name}</h3>
-              <p className="plan-price"><strong>{p.price}</strong> <span>{p.note}</span></p>
-              <p className="plan-text">{p.text}</p>
-              <p className="plan-icp"><strong>Para quem é:</strong> {p.forWho}</p>
-              <ul>
-                {p.items.map((item) => <li key={item}><span aria-hidden="true"><CheckIcon className="w-3.5 h-3.5" /></span>{item}</li>)}
+              {p.badge && <span className="plan-badge"><StarIcon /> {p.badge}</span>}
+              <div className="plan-main">
+                <span className="plan-tag">{p.tag}</span>
+                <h3>{p.name}</h3>
+                <p className="plan-price"><strong>{p.price}</strong><span>{p.note}</span></p>
+                <p className="plan-text">{p.text}</p>
+                <PlanLink href={p.href} className={`landing-button ${p.highlight ? 'button-sage' : 'button-dark'}`}>{p.cta} <SetaDireitaIcon /></PlanLink>
+              </div>
+              <ul className="plan-items">
+                {p.items.map((item) => <li key={item}><CheckIcon className="w-4 h-4" />{item}</li>)}
               </ul>
-              {p.href.startsWith('#')
-                ? <a href={p.href} className={`landing-button ${p.highlight ? 'button-sage' : 'button-dark'}`}>{p.cta} <SetaDireitaIcon /></a>
-                : <Link href={p.href} className={`landing-button ${p.highlight ? 'button-sage' : 'button-dark'}`}>{p.cta} <SetaDireitaIcon /></Link>}
+            </article>
+          ))}
+        </div>
+        <div className="partners-band">
+          <h3>Soluções para empresas e parceiros</h3>
+          {PARTNERS.map((p) => (
+            <article key={p.name} className="partner-card">
+              <span className="plan-tag">{p.tag}</span>
+              <h4>{p.name}</h4>
+              <p>{p.text}</p>
+              <div className="partner-foot">
+                <span>{p.note}</span>
+                <PlanLink href={p.href} className="partner-link">{p.cta} <SetaDireitaIcon /></PlanLink>
+              </div>
             </article>
           ))}
         </div>
       </div>
     </section>
   )
+}
+
+function StarIcon() {
+  return <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z" /></svg>
 }
 
 const FAQ = [

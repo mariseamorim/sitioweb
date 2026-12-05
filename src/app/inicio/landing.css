@@ -56,9 +56,9 @@
 .audience-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
 .audience-body .landing-eyebrow{margin-bottom:10px}
 .audience-body h3{font-size:20px}
-.audience-body ul,.plan-card ul{list-style:none;margin-top:16px}
-.audience-body li,.plan-card li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#465b4c;margin-top:8px}
-.audience-body li>span,.plan-card li>span{display:grid;place-items:center;flex-shrink:0;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#dfe8d2;color:#183c2b}
+.audience-body ul{list-style:none;margin-top:16px}
+.audience-body li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#465b4c;margin-top:8px}
+.audience-body li>span{display:grid;place-items:center;flex-shrink:0;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#dfe8d2;color:#183c2b}
 .audience-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;min-height:44px;font-weight:700;color:#183c2b;text-decoration:underline;text-underline-offset:4px}
 
 /* Ofertas: tela real em vez do exemplo. */
@@ -69,14 +69,25 @@
 .plans-section{background:#183c2b;color:#f7f3e7;padding-block:90px}
 .plans-section .landing-eyebrow{color:#c6d39b}.plans-section em{color:#c6d39b}.plans-section .section-intro>p{color:#bdccba}
 .plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
-.plan-card{position:relative;display:flex;flex-direction:column;background:#fbfaf5;color:#1c3327;border-radius:22px;padding:32px 28px;min-width:0}
-.plan-highlight{background:#f3f6ed;outline:3px solid #b8c88e}
-.plan-badge{position:absolute;top:-14px;left:28px;background:#d5b463;color:#123c2c;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
-.plan-card h3{font-size:20px}
-.plan-price{margin-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}.plan-price strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:40px;letter-spacing:-.03em;color:#183c2b}.plan-price span{font-size:14px;color:#3d5246}
-.plan-icp{margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef1e6;font-size:14px;line-height:1.55;color:#2f4636}.plan-icp strong{color:#183c2b}
-.plan-text{margin-top:12px;font-size:15px;line-height:1.6;color:#465b4c}
-.plan-card .landing-button{margin-top:auto;width:100%}.plan-card ul{margin-bottom:26px}
+.plan-card{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:#fbfaf5;color:#1c3327;border-radius:22px;padding:36px 32px;min-width:0}
+.plan-highlight{background:#f6f8f0;box-shadow:0 0 0 3px #d5b463}
+.plan-badge{position:absolute;top:-14px;left:28px;display:inline-flex;align-items:center;gap:6px;background:#d5b463;color:#123c2c;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:20px}
+.plan-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.plan-tag{display:inline-block;align-self:flex-start;background:#e5ebd8;color:#3f5a2e;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:20px}
+.plan-card h3{margin-top:14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;color:#1c3327}
+.plan-price{margin-top:14px;padding-bottom:18px;border-bottom:1px solid #dfe3d6;width:100%;display:flex;flex-direction:column;gap:4px}.plan-price strong{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#183c2b}.plan-price span{font-size:14px;color:#5a6b5f}
+.plan-text{margin-top:18px;margin-bottom:24px;font-size:16px;line-height:1.55;color:#2f4636}
+.plan-main .landing-button{margin-top:auto}
+.plan-items{list-style:none;align-self:center}
+.plan-items li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#2f4636;margin-top:12px}.plan-items li:first-child{margin-top:0}
+.plan-items svg{flex-shrink:0;margin-top:2px;color:#6f8f45}
+.partners-band{margin-top:40px;display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1.5fr));gap:20px;align-items:stretch;background:#f1ede1;color:#1c3327;border-radius:22px;padding:28px}
+.partners-band>h3{font-size:22px;line-height:1.3;font-weight:500;padding-top:6px}
+.partner-card{display:flex;flex-direction:column;align-items:flex-start;background:#fbfaf5;border:1px solid #dcd7c6;border-radius:16px;padding:20px 22px;min-width:0}
+.partner-card h4{margin-top:10px;font-size:19px;font-weight:700;color:#183c2b}
+.partner-card p{margin-top:6px;margin-bottom:16px;font-size:15px;line-height:1.5;color:#2f4636}
+.partner-foot{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.partner-foot>span{font-size:14px;color:#5a6b5f}
+.partner-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid #c9c3ae;border-radius:999px;background:#fff;font-size:14px;font-weight:700;color:#183c2b;white-space:nowrap}.partner-link:hover{border-color:#183c2b}
 
 /* Dúvidas frequentes */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
@@ -87,8 +98,8 @@
 .faq-list details[open] summary::after{content:'−'}
 .faq-list details p{padding-bottom:20px;font-size:16px;line-height:1.7;color:#465b4c}
 
-@media(max-width:1023px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans-grid{grid-template-columns:minmax(0,1fr);max-width:560px}.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:767px){.audience-grid{grid-template-columns:minmax(0,1fr)}.audience-shot{height:360px}.plans-section{padding-block:58px}.plan-card{padding:28px 22px}.offer-shot img{max-width:280px}}
+@media(max-width:1023px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans-grid{grid-template-columns:minmax(0,1fr);max-width:720px}.partners-band{grid-template-columns:repeat(2,minmax(0,1fr))}.partners-band>h3{grid-column:1/-1}.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:767px){.audience-grid{grid-template-columns:minmax(0,1fr)}.audience-shot{height:360px}.plans-section{padding-block:58px}.plans-grid{gap:36px}.plan-card{grid-template-columns:minmax(0,1fr);gap:22px;padding:30px 22px}.plan-items{align-self:start}.partners-band{grid-template-columns:minmax(0,1fr);padding:20px}.offer-shot img{max-width:280px}}
 
 /* Primeira anota??o sem cadastro. */
 /* Rodapé alinhado: logo e frase à esquerda, links lado a lado à direita; embaixo, © e e-mail separados por uma linha */
@@ -119,4 +130,3 @@
 .button-play{border:1px solid var(--forest);color:var(--forest);gap:10px}
 .button-play:hover{background:#ffffff80}
 @media(max-width:420px){.cta-actions{width:100%;flex-direction:column}.cta-actions .landing-button{width:100%}}
-@media(min-width:1280px){.plans-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
