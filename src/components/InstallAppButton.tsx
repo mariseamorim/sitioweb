@@ -16,8 +16,8 @@ export function InstallAppButton({ className = '' }: { className?: string }) {
 
   useEffect(() => {
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone;
-    // Dentro do app Android (identificador definido em capacitor.config.ts) o app já está instalado: não oferece de novo
-    if (standalone || navigator.userAgent.includes('AnotaAiAgro/Android')) return;
+    // Site já instalado: não oferece de novo
+    if (standalone) return;
     // No Android, o app da Play Store (banco no celular, funciona sem internet) é melhor que instalar o site
     const android = /android/i.test(navigator.userAgent);
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);

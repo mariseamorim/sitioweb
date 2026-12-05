@@ -106,23 +106,4 @@ export const leite: Record<string, string> = {
   'Leite recusado': 'Leche rechazada',
   'Outro': 'Otro',
 
-  // Demonstração da página inicial (MilkDemo)
-  'Experimente sem cadastro': 'Pruebe sin registrarse',
-  'Anote o leite.': 'Anote la leche.',
-  'Veja se bateu com o motorista.': 'Vea si coincide con el chofer.',
-  'Mude os litros de hoje e veja, na hora, o total do mês, quanto você tem a receber e a diferença para a folha do motorista. No seu celular é assim, e funciona até sem internet.': 'Cambie los litros de hoy y vea, al instante, el total del mes, cuánto tiene para cobrar y la diferencia con la planilla del chofer. En su celular es así, y funciona hasta sin internet.',
-  'Demonstração com dados fictícios. Nada é enviado ou guardado.': 'Demostración con datos ficticios. Nada se envía ni se guarda.',
-  'Sítio de exemplo': 'Establecimiento de ejemplo',
-  'Leite de hoje': 'Leche de hoy',
-  'Diminuir 1 litro': 'Restar 1 litro',
-  'Aumentar 1 litro': 'Sumar 1 litro',
-  'Digite só números, por exemplo 85,5.': 'Escriba solo números, por ejemplo 85,5.',
-  'Toque em − e + ou digite os litros.': 'Toque − y + o escriba los litros.',
-  'No mês': 'En el mes',
-  'Folha do motorista: {n} L hoje': 'Planilla del chofer: {n} L hoy',
-  'Bateu com o que você anotou.': 'Coincide con lo que usted anotó.',
-  'Você anotou {n} L a mais. São {v} que podem ficar de fora do pagamento.': 'Usted anotó {n} L de más. Son {v} que pueden quedar fuera del pago.',
-  'O motorista anotou {n} L a mais que você. Vale conferir.': 'El chofer anotó {n} L más que usted. Conviene revisar.',
-  'Preço fictício: R$ 2,50 por litro. Na sua conta, você informa o seu preço.': 'Precio ficticio: R$ 2,50 por litro. En su cuenta, usted ingresa su precio.',
-  'Criar minha conta grátis': 'Crear mi cuenta gratis',
 }

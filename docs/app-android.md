@@ -25,10 +25,11 @@ Há dois projetos de app Android no repositório. O que vale é o **React Native
   `cd android && gradlew.bat assembleRelease` (teste) ou, para a loja, `scripts/chave-loja.ps1` (monta `android/keystore.properties`
   a partir da pasta da chave em Downloads) e `bundleRelease`. Primeiro `.aab` do app Expo: versionCode 4 (1.2.0), em 08/11/2026.
 
-## android/ — Capacitor (abandonado)
+## Capacitor (removido em 05/12/2026)
 
-Primeira tentativa: o site dentro de um WebView. Ficou com problemas de offline e de layout (fonte do sistema). Mantido só
-até o app Expo ser validado; depois pode ser apagado junto com `capacitor.config.ts`, `capacitor/` e as dependências `@capacitor/*`.
+A primeira tentativa de app (o site dentro de um WebView, com Capacitor) foi abandonada pelos problemas de offline e de layout.
+A pasta `android/` da raiz, `capacitor/`, `capacitor.config.ts`, as dependências `@capacitor/*` e a detecção do
+identificador `AnotaAiAgro/Android` no site foram removidos. O app Android é só o de `mobile/`.
 
 ## O que precisa na máquina
 

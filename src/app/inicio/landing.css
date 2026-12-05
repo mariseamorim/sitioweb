@@ -68,7 +68,7 @@
 /* Planos */
 .plans-section{background:#183c2b;color:#f7f3e7;padding-block:90px}
 .plans-section .landing-eyebrow{color:#c6d39b}.plans-section em{color:#c6d39b}.plans-section .section-intro>p{color:#bdccba}
-.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
 .plan-card{position:relative;display:flex;flex-direction:column;background:#fbfaf5;color:#1c3327;border-radius:22px;padding:32px 28px;min-width:0}
 .plan-highlight{background:#f3f6ed;outline:3px solid #b8c88e}
 .plan-badge{position:absolute;top:-14px;left:28px;background:#d5b463;color:#123c2c;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
@@ -91,7 +91,6 @@
 @media(max-width:767px){.audience-grid{grid-template-columns:minmax(0,1fr)}.audience-shot{height:360px}.plans-section{padding-block:58px}.plan-card{padding:28px 22px}.offer-shot img{max-width:280px}}
 
 /* Primeira anota??o sem cadastro. */
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.demo-summary{margin-top:24px;padding:20px;border-radius:12px;background:#e8eddf;line-height:1.6}.demo-grid .section-description{max-width:520px}.demo-grid input:focus-visible{outline-color:#35634a}@media(max-width:767px){.demo-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 /* Rodapé alinhado: logo e frase à esquerda, links lado a lado à direita; embaixo, © e e-mail separados por uma linha */
 .landing-footer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;padding-block:36px 24px}
 .landing-footer .footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left}
@@ -120,40 +119,4 @@
 .button-play{border:1px solid var(--forest);color:var(--forest);gap:10px}
 .button-play:hover{background:#ffffff80}
 @media(max-width:420px){.cta-actions{width:100%;flex-direction:column}.cta-actions .landing-button{width:100%}}
-/* Simulador do leite: tela de celular parecida com a do Anota Aí Leite */
-.demo-cta{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#465b4c}
-.demo-phone{width:100%;max-width:400px;justify-self:center;border-radius:32px;background:#fff;border:8px solid #183c2b;box-shadow:0 24px 60px -24px rgba(24,60,43,.45);overflow:hidden}
-.demo-phone-top{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;background:#183c2b;color:#e6ecd9;font-size:13px;font-weight:600}
-.demo-phone-body{padding:20px 20px 22px}
-.demo-label{display:block;font-size:14px;font-weight:700;color:#183c2b}
-.demo-stepper{margin-top:10px;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center}
-.demo-stepper>button{height:52px;border-radius:16px;background:#e8eddf;color:#183c2b;font-size:28px;font-weight:600;line-height:1;cursor:pointer}
-.demo-stepper>button:hover{background:#dbe4cc}
-.demo-stepper>button:focus-visible,.demo-shortcuts button:focus-visible{outline:3px solid #35634a;outline-offset:2px}
-.demo-amount{display:flex;align-items:baseline;justify-content:center;gap:4px;border:2px solid #cdd6c0;border-radius:16px;padding:4px 10px;background:#fbfcf8}
-.demo-amount:focus-within{border-color:#35634a}
-.demo-phone .demo-amount input[inputmode]{width:100%;min-width:0;border:0;background:transparent;text-align:right;font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;color:#183c2b;outline:none}
-.demo-amount span{font-size:20px;font-weight:700;color:#4f6632}
-.demo-help{margin-top:6px;font-size:13px;color:#5b6d60}
-.demo-help-error{color:#b42318;font-weight:600}
-.demo-shortcuts{margin-top:10px;display:flex;gap:8px}
-.demo-shortcuts button{flex:1;min-height:44px;border-radius:999px;border:1px solid #cdd6c0;font-size:14px;font-weight:600;color:#183c2b;cursor:pointer}
-.demo-shortcuts button[aria-pressed=true]{background:#183c2b;border-color:#183c2b;color:#fff}
-.demo-chart{margin-top:20px;height:96px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
-.demo-bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
-.demo-bar span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#cfd9bd;transition:height .25s ease}
-.demo-bar-today span{background:#4f6632}
-.demo-bar small{height:14px;font-size:11px;font-weight:700;color:#4f6632}
-.demo-stats{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.demo-stats div{border-radius:14px;background:#f3f6ed;padding:12px 14px}
-.demo-stats dt{font-size:12px;font-weight:600;color:#5b6d60}
-.demo-stats dd{margin-top:2px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:#183c2b}
-.demo-check{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;border-left:5px solid}
-.demo-check-title{font-weight:700}
-.demo-check-ok{background:#e7f4ea;border-color:#2f7d4a;color:#1d4f2f}
-.demo-check-warn{background:#fdf3dc;border-color:#c48a12;color:#6b4a06}
-@media (prefers-reduced-motion:reduce){.demo-bar span{transition:none}}
-@media(max-width:420px){.demo-phone{border-width:6px;border-radius:26px}.demo-phone-body{padding:16px}.demo-phone .demo-amount input[inputmode]{font-size:32px}.demo-cta .landing-button{width:100%}.demo-cta{align-items:stretch}}
-/* Computador: texto e botão à esquerda, celular à direita. Celular: texto, simulador e só depois o botão. */
-.demo-grid{grid-template-areas:'text phone' 'cta phone';row-gap:0}.demo-grid>.demo-text{grid-area:text;align-self:end}.demo-grid>.demo-phone{grid-area:phone}.demo-grid>.demo-cta{grid-area:cta;align-self:start}
-@media(max-width:767px){.demo-grid{grid-template-areas:'text' 'phone' 'cta';row-gap:28px}.demo-cta{margin-top:0}}
+@media(min-width:1280px){.plans-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
