@@ -68,23 +68,27 @@ export function AudienceSection() {
   )
 }
 
+// Planos sem preço na página (valores combinados conforme o tamanho). Cada cartão diz para quem é (perfil de cliente
+// ideal) e a mudança que traz, antes da lista de funções. O teste de 15 dias é só promessa da página: o sistema não cobra nem bloqueia.
 const PLANS = [
   {
-    name: 'Anota Aí Leite', price: 'Grátis', note: 'para sempre',
-    text: 'Para o produtor que só quer anotar o leite e para o motorista da própria rota.',
+    name: 'Anota Aí Leite', price: 'Grátis', note: 'para sempre', badge: '',
+    forWho: 'Pequeno produtor que vende leite para o laticínio e anota no caderno, e o motorista que faz a própria rota.',
+    text: 'Saiba quanto leite entregou e quanto tem a receber, sem depender do papel do motorista.',
     items: ['Leite do dia no celular', 'Funciona sem internet', 'Anotação por voz', 'Histórico e valor a receber', 'Conferir a folha do motorista'],
     cta: 'Começar grátis', href: '/lite/cadastro', highlight: false,
   },
   {
-    name: 'Completo', price: 'R$ 49', note: '/mês, a partir de',
-    text: 'Gestão completa da propriedade, para toda a equipe.',
-    tiers: [['Até 40 vacas', 'R$ 49/mês'], ['Até 100 vacas', 'R$ 99/mês'], ['Até 300 vacas', 'R$ 199/mês'], ['Acima de 300 vacas', 'Sob consulta']],
+    name: 'Completo', price: 'Sob consulta', note: 'conforme o tamanho do rebanho', badge: '15 dias grátis',
+    forWho: 'Sítio ou fazenda de leite ou de corte, com equipe, que hoje controla rebanho e contas no caderno ou em planilha.',
+    text: 'Saiba o que cada animal produz, o que está para vencer e quanto a propriedade está ganhando, com toda a equipe anotando no mesmo lugar.',
     items: ['Usuários sem limite', 'Rebanho, leite, saúde e reprodução', 'Financeiro, estoque e relatórios', 'Ofertas de fornecedores'],
-    cta: 'Criar conta', href: '/cadastro', highlight: true,
+    cta: 'Testar 15 dias grátis', href: '/cadastro', highlight: true,
   },
   {
-    name: 'Laticínio', price: 'Sob consulta', note: 'conforme o tamanho',
-    text: 'Coleta, rotas e motoristas organizados, do sítio até a plataforma.',
+    name: 'Laticínio', price: 'Sob consulta', note: 'conforme o tamanho', badge: '',
+    forWho: 'Laticínio ou associação que recebe leite de vários produtores, com motoristas fazendo as rotas.',
+    text: 'Saiba de cada litro coletado, do sítio até a plataforma, e encontre a diferença antes que ela vire prejuízo.',
     items: ['Motoristas sem custo extra', 'Pontos de coleta e rotas', 'Pendências do dia', 'Recebido comparado com o coletado'],
     cta: 'Fale com a gente', href: '#contato', highlight: false,
   },
@@ -99,20 +103,16 @@ export function PlansSection() {
             <p className="landing-eyebrow">Planos</p>
             <h2>Comece grátis.<br /><em>Cresça quando precisar.</em></h2>
           </div>
-          <p>Sem taxa de implantação. O fornecedor divulga as ofertas sem custo durante o lançamento, e o motorista do laticínio já vem incluído.</p>
+          <p>Teste o plano Completo por 15 dias sem pagar nada e sem cartão. Depois, o valor é combinado conforme o tamanho da sua propriedade. Sem taxa de implantação. O fornecedor divulga as ofertas sem custo durante o lançamento, e o motorista do laticínio já vem incluído.</p>
         </div>
         <div className="plans-grid">
           {PLANS.map((p) => (
             <article key={p.name} className={`plan-card${p.highlight ? ' plan-highlight' : ''}`}>
-              {p.highlight && <span className="plan-badge">Mais completo</span>}
+              {p.badge && <span className="plan-badge">{p.badge}</span>}
               <h3>{p.name}</h3>
               <p className="plan-price"><strong>{p.price}</strong> <span>{p.note}</span></p>
               <p className="plan-text">{p.text}</p>
-              {p.tiers && (
-                <dl className="plan-tiers">
-                  {p.tiers.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                </dl>
-              )}
+              <p className="plan-icp"><strong>Para quem é:</strong> {p.forWho}</p>
               <ul>
                 {p.items.map((item) => <li key={item}><span aria-hidden="true"><CheckIcon className="w-3.5 h-3.5" /></span>{item}</li>)}
               </ul>
@@ -132,6 +132,7 @@ const FAQ = [
   ['Preciso instalar alguma coisa?', 'Não. Abra o site no celular ou no computador e, se quiser, toque em "Instalar app" para ter o ícone na tela inicial, como um aplicativo.'],
   ['Dá para anotar falando?', 'Sim. Toque no microfone e fale a quantidade de litros. Funciona até sem internet.'],
   ['O laticínio vê os meus dados?', 'Não. O laticínio vê só o leite que o motorista dele coletou. Animais, financeiro e estoque continuam só seus.'],
+  ['Quanto custa?', 'O Anota Aí Leite é grátis para sempre. O plano Completo pode ser testado por 15 dias sem pagar e sem cartão; depois, o valor é combinado conforme o tamanho do rebanho. Para laticínios, fale com a gente.'],
   ['O motorista paga alguma coisa?', 'Não. O motorista cadastrado pelo laticínio já vem incluído, e quem anota a própria rota usa o Anota Aí Leite grátis.'],
   ['Quantas pessoas da fazenda podem usar?', 'Quantas precisar. Cada pessoa tem o seu acesso, e você escolhe o que cada uma pode ver ou editar.'],
   ['Sou fornecedor. Como apareço para os produtores?', 'Faça o cadastro da empresa. Depois da aprovação, suas ofertas aparecem para os produtores da região, e quem está com o produto acabando vê primeiro.'],

@@ -74,8 +74,8 @@
 .plan-badge{position:absolute;top:-14px;left:28px;background:#d5b463;color:#123c2c;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
 .plan-card h3{font-size:20px}
 .plan-price{margin-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}.plan-price strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:40px;letter-spacing:-.03em;color:#183c2b}.plan-price span{font-size:14px;color:#3d5246}
-.plan-text{margin-top:10px;font-size:15px;line-height:1.6;color:#465b4c}
-.plan-tiers{margin-top:16px;border:1px solid #dce1d4;border-radius:12px;overflow:hidden}.plan-tiers div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:15px;background:#fff}.plan-tiers div+div{border-top:1px solid #e6eadf}.plan-tiers dd{font-weight:700}
+.plan-icp{margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef1e6;font-size:14px;line-height:1.55;color:#2f4636}.plan-icp strong{color:#183c2b}
+.plan-text{margin-top:12px;font-size:15px;line-height:1.6;color:#465b4c}
 .plan-card .landing-button{margin-top:auto;width:100%}.plan-card ul{margin-bottom:26px}
 
 /* Dúvidas frequentes */
