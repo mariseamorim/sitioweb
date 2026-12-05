@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image, { getImageProps } from 'next/image'
-import { MilkDemo } from '@/components/MilkDemo'
 import Link from 'next/link'
 import { AnimalIcon, LeiteIcon, TratamentoIcon, FinanceiroIcon, EstoqueIcon, PainelIcon, SincronizarIcon, CheckIcon, SetaDireitaIcon } from '@/components/ModuleIcons'
 import { LandingHeader } from '@/components/LandingHeader'
@@ -74,7 +73,7 @@ export default function LandingPage() {
   const { props: { srcSet: mobileHeroSrcSet, ...mobileHeroRest } } = getImageProps({ src: '/rural-hero-mobile.jpg', alt: '', width: 896, height: 1152, sizes: '100vw', quality: 75 })
   return <main className="rural-landing" id="inicio">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
-    <a className="landing-skip" href="#experimentar">Pular para o conteúdo</a>
+    <a className="landing-skip" href="#recursos">Pular para o conteúdo</a>
     <LandingHeader />
     <section className="landing-hero">
       <picture className="hero-media" aria-hidden="true">
@@ -83,12 +82,11 @@ export default function LandingPage() {
         <img {...mobileHeroRest} fetchPriority="high" decoding="async" className="hero-bg-image" />
       </picture>
       <div className="landing-container hero-content">
-      <p className="landing-eyebrow">Anota Aí Leite · Grátis para sempre</p>
+      <p className="landing-eyebrow">Anota Aí Leite · Grátis</p>
       <h1>Anote o leite do dia.<br /><em>Confira os litros</em><br />com o motorista.</h1>
       <p className="hero-description">Guarde suas anotações no celular, acompanhe o total e confira a folha do motorista. As anotações funcionam mesmo sem internet.</p>
-      <div className="landing-actions"><a className="landing-button button-sage" href="#experimentar">Experimentar sem cadastro <SetaDireitaIcon /></a><Link className="landing-button button-outline" href="/lite/cadastro">Começar grátis <SetaDireitaIcon /></Link></div><p className="mt-4 text-sm text-green-100">Sem cartão. Sem precisar cadastrar o rebanho.</p><a className="hero-play-link" href={PLAY_STORE_URL} target="_blank" rel="noopener"><PlayIcon />Baixe o app para Android no Google Play</a>
+      <div className="landing-actions"><Link className="landing-button button-sage" href="/lite/cadastro">Começar grátis <SetaDireitaIcon /></Link><a className="landing-button button-outline" href="#planos">Ver os planos <SetaDireitaIcon /></a></div><a className="hero-play-link" href={PLAY_STORE_URL} target="_blank" rel="noopener"><PlayIcon />Baixe o app para Android no Google Play</a>
     </div><div className="hero-phone landing-container" aria-hidden="true"><Image src="/landing/lite.webp" alt="" width={780} height={1688} priority sizes="300px" /></div><div className="hero-caption landing-container">Do leite anotado ao total que você tem para conferir.</div></section>
-    <MilkDemo />
     <section id="recursos" className="landing-section landing-container">
       <div className="section-intro"><div><p className="landing-eyebrow">Também precisa de gestão completa?</p><h2>Cuide também<br /><em>da sua propriedade.</em></h2></div><p>Do primeiro cadastro ao fechamento do mês, o Anota Aí Agro transforma a rotina da fazenda em informações simples para você acompanhar o que realmente importa.</p></div>
       <div className="feature-grid">{features.map(({ Icon, color, title, text }) => <article key={title} className={`feature-card ${color}`}><span className="feature-icon" aria-hidden="true"><Icon className="w-6 h-6" /></span><h3>{title}</h3><p>{text}</p></article>)}</div>

@@ -72,7 +72,7 @@ export function AudienceSection() {
 // ideal) e a mudança que traz, antes da lista de funções. O teste de 15 dias é só promessa da página: o sistema não cobra nem bloqueia.
 const PLANS = [
   {
-    name: 'Anota Aí Leite', price: 'Grátis', note: 'para sempre', badge: '',
+    name: 'Anota Aí Leite', price: 'Grátis', note: '', badge: '',
     forWho: 'Pequeno produtor que vende leite para o laticínio e anota no caderno, e o motorista que faz a própria rota.',
     text: 'Saiba quanto leite entregou e quanto tem a receber, sem depender do papel do motorista.',
     items: ['Leite do dia no celular', 'Funciona sem internet', 'Anotação por voz', 'Histórico e valor a receber', 'Conferir a folha do motorista'],
@@ -92,6 +92,13 @@ const PLANS = [
     items: ['Motoristas sem custo extra', 'Pontos de coleta e rotas', 'Pendências do dia', 'Recebido comparado com o coletado'],
     cta: 'Fale com a gente', href: '#contato', highlight: false,
   },
+  {
+    name: 'Veterinário', price: 'Sob consulta', note: 'conforme o número de propriedades', badge: '',
+    forWho: 'Veterinário ou consultor técnico que atende várias propriedades de leite ou de corte e faz visitas de manejo e reprodução.',
+    text: 'Acompanhe todas as propriedades que você atende num só painel e chegue à visita sabendo o que precisa ser feito em cada uma.',
+    items: ['Painel com todas as propriedades', 'Agenda de manejos e visitas', 'Diagnóstico de prenhez em lote', 'Índices reprodutivos e relatório de visita', 'Bloqueio de consanguinidade'],
+    cta: 'Sou veterinário', href: '/veterinario/cadastro', highlight: false,
+  },
 ]
 
 export function PlansSection() {
@@ -103,7 +110,7 @@ export function PlansSection() {
             <p className="landing-eyebrow">Planos</p>
             <h2>Comece grátis.<br /><em>Cresça quando precisar.</em></h2>
           </div>
-          <p>Teste o plano Completo por 15 dias sem pagar nada e sem cartão. Depois, o valor é combinado conforme o tamanho da sua propriedade. Sem taxa de implantação. O fornecedor divulga as ofertas sem custo durante o lançamento, e o motorista do laticínio já vem incluído.</p>
+          <p>Teste o plano Completo por 15 dias sem pagar nada. Depois, o valor é combinado conforme o tamanho da sua propriedade. Sem taxa de implantação. O fornecedor divulga as ofertas sem custo durante o lançamento, e o motorista do laticínio já vem incluído.</p>
         </div>
         <div className="plans-grid">
           {PLANS.map((p) => (
@@ -132,7 +139,7 @@ const FAQ = [
   ['Preciso instalar alguma coisa?', 'Não. Abra o site no celular ou no computador e, se quiser, toque em "Instalar app" para ter o ícone na tela inicial, como um aplicativo.'],
   ['Dá para anotar falando?', 'Sim. Toque no microfone e fale a quantidade de litros. Funciona até sem internet.'],
   ['O laticínio vê os meus dados?', 'Não. O laticínio vê só o leite que o motorista dele coletou. Animais, financeiro e estoque continuam só seus.'],
-  ['Quanto custa?', 'O Anota Aí Leite é grátis para sempre. O plano Completo pode ser testado por 15 dias sem pagar e sem cartão; depois, o valor é combinado conforme o tamanho do rebanho. Para laticínios, fale com a gente.'],
+  ['Quanto custa?', 'O Anota Aí Leite é grátis. O plano Completo pode ser testado por 15 dias sem pagar; depois, o valor é combinado conforme o tamanho do rebanho. Para laticínios e veterinários, fale com a gente.'],
   ['O motorista paga alguma coisa?', 'Não. O motorista cadastrado pelo laticínio já vem incluído, e quem anota a própria rota usa o Anota Aí Leite grátis.'],
   ['Quantas pessoas da fazenda podem usar?', 'Quantas precisar. Cada pessoa tem o seu acesso, e você escolhe o que cada uma pode ver ou editar.'],
   ['Sou fornecedor. Como apareço para os produtores?', 'Faça o cadastro da empresa. Depois da aprovação, suas ofertas aparecem para os produtores da região, e quem está com o produto acabando vê primeiro.'],

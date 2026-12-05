@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SetaDireitaIcon, FecharIcon, MenuIcon } from '@/components/ModuleIcons'
-const links = [['#experimentar', 'Experimentar'], ['#recursos', 'Gestão completa'], ['#planos', 'Planos'], ['#duvidas', 'Dúvidas'], ['#contato', 'Fale conosco']] as const
+const links = [['#recursos', 'Gestão completa'], ['#planos', 'Planos'], ['#duvidas', 'Dúvidas'], ['#contato', 'Fale conosco']] as const
 export function LandingHeader() {
   const [open, setOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
