@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Produção de Leite e Sanidade (Vacinas e Carência) — Manual Anota Aí Agro</title>
+  <title>Produção de Leite e Sanidade (Vacinas e Tratamentos) — Manual Anota Aí Agro</title>
   <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f6f4; color: #111827; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
   .hero { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
   .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #15803d; margin-bottom: 4px; }
   .hero h1 { margin: 0; font-size: 21px; font-weight: 800; color: #111827; }
-  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
+  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; max-width: 720px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn-top { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid #166534; background: #166534; color: #fff; cursor: pointer; }
   .btn-top.outline { background: #fff; color: #166534; }
@@ -24,13 +24,14 @@
   .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
   .badge-step { background: #166534; color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
   .badge-prof { background: #f3f4f6; color: #111827; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .file-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #6b7280; }
+  .file-tag { display: none; }
   .step-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #111827; }
   .summary { margin: 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
   .step-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
-  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
   .screen-box { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-  .screen-box img { width: 100%; max-width: 560px; height: auto; display: block; }
+  .screen-box img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(15,23,42,0.10); }
+  .screen-box.mobile img { max-width: 310px; border: 5px solid #1e293b; border-radius: 26px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); }
   .instructions-box h3 { margin: 0 0 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
   .step-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .step-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13.5px; line-height: 1.5; }
@@ -57,10 +58,10 @@
           <span>•</span>
           <span>Propriedade Pro</span>
           <span>•</span>
-          <span>2 telas reais</span>
+          <span>3 telas reais</span>
         </div>
-        <h1>Produção de Leite e Sanidade (Vacinas e Carência)</h1>
-        <p>Lançamento de ordenha total ou por vaca, trava de carência de antibiótico no tanque, calendário de vacinação e tratamentos.</p>
+        <h1>Produção de Leite e Sanidade (Vacinas e Tratamentos)</h1>
+        <p>Lançamento completo de ordenha (total ou por vaca), calendário de vacinação em lote e controle de tratamentos com carência.</p>
       </div>
       <div class="hero-actions">
         <a href="/manual-usuario.html" class="btn-top outline">📚 Todos os blocos</a>
@@ -70,13 +71,15 @@
     </header>
     <nav class="block-nav" aria-label="Blocos do manual">
       <a href="/manual-usuario.html" class="block-pill">📚 Todos os blocos</a>
+      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill ">🏡 Acesso, Painel, Agenda e TV</a>
       <a href="/manual/bloco-rebanho.html" class="block-pill ">🐄 Rebanho</a>
-      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill ">🏡 Acesso, Painel, Dashboard TV e Ajuda</a>
       <a href="/manual/bloco-leite-lite.html" class="block-pill ">🥛 Anota Aí Leite</a>
-      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill active">💉 Produção de Leite e Sanidade</a>
+      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill active">💉 Leite e Sanidade</a>
       <a href="/manual/bloco-gestao.html" class="block-pill ">📊 Gestão</a>
       <a href="/manual/bloco-motorista-e-laticinio.html" class="block-pill ">🚚 Motorista e Laticínio</a>
-      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill ">🤝 Associação / Cooperativa e Fornecedor de Insumos</a>
+      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill ">🤝 Associação e Fornecedor</a>
+      <a href="/manual/bloco-veterinario.html" class="block-pill ">🩺 Veterinário / Consultoria</a>
+      <a href="/manual/campos-editaveis.html" class="block-pill">📱 Campos Editáveis (App)</a>
     </nav>
     
     <article class="step-card">
@@ -84,84 +87,111 @@
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 1</span>
-            <span class="badge-prof">Produção de Leite</span>
+            <span class="badge-prof">Propriedade Pro</span>
           </div>
-          <h2>1. Produção de Leite na Propriedade (Total do Dia ou Por Vaca)</h2>
-          <p class="summary">Lance a ordenha diária, defina o preço padrão por litro e consulte o histórico por período.</p>
+          <h2>1. Produção de Leite (Total do Dia ou Por Vaca)</h2>
+          <p class="summary">Registre a produção diária do tanque ou individual por vaca, com histórico e acompanhamento do preço por litro.</p>
         </div>
-        <span class="file-tag">public/manual/passo-08-producao-leite-pro.svg</span>
+        <span class="file-tag">/manual/real/12-producao-leite.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-08-producao-leite-pro.svg" alt="Produção de Leite na Propriedade (Total do Dia ou Por Vaca)" loading="lazy" />
+          <img src="/manual/real/12-producao-leite.png" alt="1. Produção de Leite (Total do Dia ou Por Vaca)" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Na aba &quot;Anotar&quot; (ou em Produção de Leite), toque em &quot;Anotar leite&quot;.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Informe os litros totais do dia ou individuais por vaca (vacas em carência ficam bloqueadas).</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Defina o preço padrão por litro e toque em &quot;Salvar preço&quot; para os próximos lançamentos.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Alterne entre lançamento <strong>Total do dia</strong> ou <strong>Por vaca</strong> conforme a rotina da sua propriedade.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Informe a data, litros, vacas ordenhadas e preço por litro para gerar o faturamento estimado automaticamente.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Acompanhe a lista de lançamentos e os totais acumulados do período.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Alterar o preço padrão não modifica o valor histórico dos lançamentos já salvos.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Vacas em carência de antibiótico exibem alerta na ordenha para evitar descarte ou contaminação do tanque.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 2</span>
-            <span class="badge-prof">Vacinação e Carência</span>
+            <span class="badge-prof">Propriedade Pro</span>
           </div>
-          <h2>2. Vacinação e Tratamentos Veterinários (Carência e Baixa)</h2>
-          <p class="summary">Controle o calendário de vacinas por animal (Pendente, Aplicada, Vencida) e registre tratamentos com carência.</p>
+          <h2>2. Vacinação do Rebanho (Individual, Categoria, Lote ou Rebanho)</h2>
+          <p class="summary">Agende e registre vacinas para um animal, uma categoria, um lote ou o rebanho inteiro com controle de pendentes e atrasadas.</p>
         </div>
-        <span class="file-tag">public/manual/passo-12-tratamentos-vacinas.svg</span>
+        <span class="file-tag">/manual/real/13-vacinacao.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-12-tratamentos-vacinas.svg" alt="Vacinação e Tratamentos Veterinários (Carência e Baixa)" loading="lazy" />
+          <img src="/manual/real/13-vacinacao.png" alt="2. Vacinação do Rebanho (Individual, Categoria, Lote ou Rebanho)" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Na aba &quot;Vacinas&quot;, filtre entre Pendente, Aplicada ou Vencida, ou busque pelo nome do animal.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Toque em &quot;+ Registrar&quot; para agendar uma vacina futura ou dar baixa em uma dose aplicada.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Em &quot;Mais &gt; Tratamentos&quot;, registre medicamentos informando os dias de carência de leite e abate.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Acompanhe vacinas <strong>Pendentes</strong>, <strong>Aplicadas</strong> e <strong>Vencidas</strong> diretamente pelos filtros da tela.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Clique para registrar nova vacina escolhendo a abrangência (<em>Um animal</em>, <em>Rebanho inteiro</em>, <em>Uma categoria</em> ou <em>Um lote</em>).</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Anote quem aplicou, lote do frasco e fabricante para manter o histórico sanitário pronto para relatórios.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Vacinas vencidas e carências ativas aparecem em destaque vermelho no sino do Painel.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Vacinas agendadas aparecem automaticamente na <strong>Agenda</strong> no dia previsto para aplicação.</div>
         </div>
       </div>
     </article>
-  
+
+    <article class="step-card">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 3</span>
+            <span class="badge-prof">Propriedade Pro</span>
+          </div>
+          <h2>3. Tratamentos Veterinários e Controle de Carência</h2>
+          <p class="summary">Registre medicamentos aplicados, responsável pelo tratamento e dias de carência de leite e carne.</p>
+        </div>
+        <span class="file-tag">/manual/real/14-tratamentos.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="screen-box">
+          <img src="/manual/real/14-tratamentos.png" alt="3. Tratamentos Veterinários e Controle de Carência" loading="lazy" />
+        </div>
+        <div class="instructions-box">
+          <h3>Passo a passo na tela:</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Cadastre o animal, medicamento, data de início, data de fim (opcional) e o responsável pelo cuidado.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Informe os dias de <strong>Carência do leite</strong> e <strong>Carência da carne</strong> após o término do tratamento.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Acompanhe tratamentos ativos e encerrados diretamente na listagem ou na ficha individual do animal.</span>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> O cálculo da data final de liberação do leite e da carne é feito automaticamente com base nos dias de carência informados.</div>
+        </div>
+      </div>
+    </article>
   </main>
 </body>
 </html>

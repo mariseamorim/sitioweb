@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acesso, Painel, Dashboard TV e Ajuda — Manual Anota Aí Agro</title>
+  <title>Acesso, Painel, Agenda, Dashboard TV e Ajuda — Manual Anota Aí Agro</title>
   <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f6f4; color: #111827; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
   .hero { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
   .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #15803d; margin-bottom: 4px; }
   .hero h1 { margin: 0; font-size: 21px; font-weight: 800; color: #111827; }
-  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
+  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; max-width: 720px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn-top { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid #166534; background: #166534; color: #fff; cursor: pointer; }
   .btn-top.outline { background: #fff; color: #166534; }
@@ -24,13 +24,14 @@
   .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
   .badge-step { background: #166534; color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
   .badge-prof { background: #f3f4f6; color: #111827; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .file-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #6b7280; }
+  .file-tag { display: none; }
   .step-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #111827; }
   .summary { margin: 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
   .step-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
-  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
   .screen-box { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-  .screen-box img { width: 100%; max-width: 560px; height: auto; display: block; }
+  .screen-box img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(15,23,42,0.10); }
+  .screen-box.mobile img { max-width: 310px; border: 5px solid #1e293b; border-radius: 26px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); }
   .instructions-box h3 { margin: 0 0 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
   .step-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .step-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13.5px; line-height: 1.5; }
@@ -59,8 +60,8 @@
           <span>•</span>
           <span>5 telas reais</span>
         </div>
-        <h1>Acesso, Painel, Dashboard TV e Ajuda</h1>
-        <p>Entrada no sistema (telefone/e-mail/Google), troca de idioma (PT/ES), painel principal, resumo mensal/anual, Dashboard para TV e tela de Ajuda.</p>
+        <h1>Acesso, Painel, Agenda, Dashboard TV e Ajuda</h1>
+        <p>Entrada no sistema (e-mail, telefone ou Google), troca de idioma (PT/ES), painel principal, Agenda diária, Dashboard TV e Ajuda.</p>
       </div>
       <div class="hero-actions">
         <a href="/manual-usuario.html" class="btn-top outline">📚 Todos os blocos</a>
@@ -70,13 +71,15 @@
     </header>
     <nav class="block-nav" aria-label="Blocos do manual">
       <a href="/manual-usuario.html" class="block-pill">📚 Todos os blocos</a>
+      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill active">🏡 Acesso, Painel, Agenda e TV</a>
       <a href="/manual/bloco-rebanho.html" class="block-pill ">🐄 Rebanho</a>
-      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill active">🏡 Acesso, Painel, Dashboard TV e Ajuda</a>
       <a href="/manual/bloco-leite-lite.html" class="block-pill ">🥛 Anota Aí Leite</a>
-      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill ">💉 Produção de Leite e Sanidade</a>
+      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill ">💉 Leite e Sanidade</a>
       <a href="/manual/bloco-gestao.html" class="block-pill ">📊 Gestão</a>
       <a href="/manual/bloco-motorista-e-laticinio.html" class="block-pill ">🚚 Motorista e Laticínio</a>
-      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill ">🤝 Associação / Cooperativa e Fornecedor de Insumos</a>
+      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill ">🤝 Associação e Fornecedor</a>
+      <a href="/manual/bloco-veterinario.html" class="block-pill ">🩺 Veterinário / Consultoria</a>
+      <a href="/manual/campos-editaveis.html" class="block-pill">📱 Campos Editáveis (App)</a>
     </nav>
     
     <article class="step-card">
@@ -84,210 +87,185 @@
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 1</span>
-            <span class="badge-prof">Login e Idioma</span>
+            <span class="badge-prof">Todos os Perfis</span>
           </div>
-          <h2>1. Entrar no Sistema (Telefone com DDD ou E-mail) e Idioma (PT/ES)</h2>
-          <p class="summary">Acesse usando seu telefone com DDD ou e-mail, alterne entre Português e Español, ou crie sua conta gratuita.</p>
+          <h2>1. Entrar no Sistema (E-mail, Telefone ou Google)</h2>
+          <p class="summary">Acesse sua conta com os mesmos dados no navegador ou no aplicativo Android, com opção de idioma Português ou Español.</p>
         </div>
-        <span class="file-tag">public/manual/passo-01-acesso-login.svg</span>
+        <span class="file-tag">/manual/real/01-login.png</span>
       </div>
       <div class="step-grid">
-        <div class="screen-box">
-          <img src="/manual/passo-01-acesso-login.svg" alt="Entrar no Sistema (Telefone com DDD ou E-mail) e Idioma (PT/ES)" loading="lazy" />
+        <div class="screen-box mobile">
+          <img src="/manual/real/01-login.png" alt="1. Entrar no Sistema (E-mail, Telefone ou Google)" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>No topo direito, escolha o idioma do sistema (Português ou Español).</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Digite seu Telefone com DDD (ex.: 35 99999-0000) ou seu E-mail cadastrado e a senha.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Toque em &quot;Entrar&quot;. Se ainda não tem cadastro, toque em &quot;Criar conta&quot; ou &quot;Peça ajuda&quot;.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Digite seu <strong>e-mail</strong> ou <strong>telefone com DDD</strong> e a sua <strong>senha</strong>.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Se preferir, toque em <strong>Entrar com Google</strong> para acesso rápido sem digitar senha.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Use o seletor de idioma (<strong>Português / Español</strong>) sempre que precisar trocar o idioma da interface.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Em &quot;Meu cadastro&quot; você pode manter telefone e e-mail salvos — os dois funcionam para entrar.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Depois do primeiro acesso, os módulos offline do aplicativo continuam abrindo e salvando registros mesmo sem sinal no curral.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 2</span>
-            <span class="badge-prof">Painel</span>
+            <span class="badge-prof">Produtor</span>
           </div>
-          <h2>2. Painel Inicial da Propriedade, Troca de Fazenda e Atalhos</h2>
-          <p class="summary">Veja todas as suas propriedades com avisos do dia, troque de fazenda com 1 toque e acesse as tarefas principais.</p>
+          <h2>2. Painel Principal da Propriedade</h2>
+          <p class="summary">Atalhos rápidos para as tarefas do dia, resumo mensal ou anual de leite, financeiro e nascimentos, e sino de pendências.</p>
         </div>
-        <span class="file-tag">public/manual/passo-05-painel-propriedade.svg</span>
+        <span class="file-tag">/manual/real/02-painel-produtor.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-05-painel-propriedade.svg" alt="Painel Inicial da Propriedade, Troca de Fazenda e Atalhos" loading="lazy" />
+          <img src="/manual/real/02-painel-produtor.png" alt="2. Painel Principal da Propriedade" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>No topo, use o seletor de fazenda ou toque no sino (🔔) para ver os avisos pendentes.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Se gerenciar mais de uma propriedade (ex.: Leite e Engorda), toque em &quot;Abrir&quot; no cartão desejado.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Use &quot;O que você quer fazer?&quot; ou a barra inferior para ir direto a Leite, Animais, Vacinas ou Mais.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Use os quatro atalhos em <strong>O que você quer fazer?</strong>: <em>Anotar leite</em>, <em>Cuidar do rebanho</em>, <em>Anotar dinheiro</em> e <em>Conferir estoque</em>.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Alterne entre <strong>Visão mensal</strong> e <strong>Visão anual</strong> para acompanhar litros, receitas, despesas, saldo e nascimentos.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Toque no <strong>sino no canto superior direito</strong> para abrir alertas pendentes, ou use o menu lateral para navegar entre todos os módulos.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Cada membro da equipe vê apenas os módulos liberados para o perfil dele.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> No rodapé do menu lateral, você pode trocar o idioma (Português / Español) ou instalar o aplicativo direto no celular.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 3</span>
-            <span class="badge-prof">Resumo</span>
+            <span class="badge-prof">Produtor</span>
           </div>
-          <h2>3. Resumo do Período (Visão Mensal e Anual) e Indicadores da Fazenda</h2>
-          <p class="summary">Alterne entre Visão mensal e Visão anual para acompanhar leite produzido, receitas, despesas, saldo e nascimentos.</p>
+          <h2>3. Agenda de Tarefas do Dia (Vacinas, Partos e Diagnósticos)</h2>
+          <p class="summary">Centralize todas as tarefas atrasadas, de hoje e dos próximos dias e envie o resumo direto pelo WhatsApp.</p>
         </div>
-        <span class="file-tag">public/manual/passo-06-sino-resumo-anual.svg</span>
+        <span class="file-tag">/manual/real/03-agenda.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-06-sino-resumo-anual.svg" alt="Resumo do Período (Visão Mensal e Anual) e Indicadores da Fazenda" loading="lazy" />
+          <img src="/manual/real/03-agenda.png" alt="3. Agenda de Tarefas do Dia (Vacinas, Partos e Diagnósticos)" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>No Painel inicial, role até &quot;Resumo do período&quot;.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Toque em &quot;Visão mensal&quot; ou &quot;Visão anual&quot; para comparar mês a mês.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Abaixo, acompanhe o resumo geral do rebanho (animais vivos, registros e tratamentos).</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Filtre por período (<strong>Atrasados</strong>, <strong>Hoje</strong>, <strong>Amanhã</strong>, <strong>Próximos</strong>) ou por tipo de tarefa.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Marque vacinas como <strong>Aplicada</strong> ou abra diretamente o cadastro de diagnóstico, parto ou secagem.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Use <strong>Enviar pelo WhatsApp</strong> para compartilhar a lista de atividades com a equipe da fazenda.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Os valores estimados de leite usam o preço por litro configurado na propriedade.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> A Agenda é alimentada automaticamente pelos lançamentos de vacinas, coberturas, secagens e tratamentos do rebanho.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 4</span>
-            <span class="badge-prof">Dashboard TV</span>
+            <span class="badge-prof">Produtor / Gestor</span>
           </div>
-          <h2>4. Dashboard para TV / Monitor (Indicadores ao Vivo em Tela Cheia)</h2>
-          <p class="summary">Exiba os números da fazenda em tempo real na TV do escritório ou sala de ordenha com atualização automática.</p>
+          <h2>4. Dashboard TV (Indicadores e Gráficos da Fazenda)</h2>
+          <p class="summary">Painel visual completo com gráficos de produção de leite, financeiro e rebanho, ideal para escritório ou TV.</p>
         </div>
-        <span class="file-tag">public/manual/passo-06b-dashboard-tv.svg</span>
+        <span class="file-tag">/manual/real/04-dashboard-tv.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-06b-dashboard-tv.svg" alt="Dashboard para TV / Monitor (Indicadores ao Vivo em Tela Cheia)" loading="lazy" />
+          <img src="/manual/real/04-dashboard-tv.png" alt="4. Dashboard TV (Indicadores e Gráficos da Fazenda)" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Abra a rota /dashboard no computador, tablet ou Smart TV da propriedade.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Toque em &quot;Tela cheia&quot; para destacar os cartões de rebanho, leite, reprodução, vacinas e saldo.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Use &quot;Atualizar&quot; sempre que quiser forçar uma leitura imediata.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Acompanhe a evolução da produção de leite, receitas, despesas e principais indicadores em tempo real.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Use os filtros de período no topo para comparar meses e identificar tendências rapidamente.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Funciona perfeitamente em telas grandes (monitor ou TV) para reuniões com a equipe ou consultor.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Ideal para manter em um monitor no escritório acompanhando vacinas atrasadas e partos próximos.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Abra o Dashboard no menu lateral sempre que precisar de uma visão executiva rápida da fazenda.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
         <div>
           <div class="step-meta">
             <span class="badge-step">Passo 5</span>
-            <span class="badge-prof">Ajuda</span>
+            <span class="badge-prof">Todos os Perfis</span>
           </div>
-          <h2>5. Botão na Tela de Ajuda (/ajuda) para Abrir o Manual Ilustrado</h2>
-          <p class="summary">Na tela de Ajuda do site, PWA ou aplicativo, toque em &quot;Abrir manual ilustrado&quot; para consultar este guia a qualquer hora.</p>
+          <h2>5. Ajuda, Suporte e Acesso ao Manual Ilustrado</h2>
+          <p class="summary">Tire dúvidas rápidas, abra este manual ilustrado por blocos e encontre os canais de suporte.</p>
         </div>
-        <span class="file-tag">public/manual/passo-21-ajuda-botao-manual.svg</span>
+        <span class="file-tag">/manual/real/05-ajuda.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-21-ajuda-botao-manual.svg" alt="Botão na Tela de Ajuda (/ajuda) para Abrir o Manual Ilustrado" loading="lazy" />
+          <img src="/manual/real/05-ajuda.png" alt="5. Ajuda, Suporte e Acesso ao Manual Ilustrado" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Abra &quot;Ajuda&quot; no menu lateral (Web/PWA) ou na aba &quot;Mais&quot; (Aplicativo).</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Toque no botão verde &quot;Abrir manual ilustrado&quot; para abrir o guia dentro do sistema (/manual).</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Se preferir salvar ou imprimir, toque em &quot;Abrir em tela cheia / Imprimir PDF&quot;.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Abra <strong>Ajuda e suporte</strong> no menu lateral para consultar perguntas frequentes por assunto.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Clique para abrir o <strong>Manual do usuário</strong> ilustrado separado por blocos de trabalho.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Em caso de dúvida específica, use o canal de contato para falar com o suporte do Anota Aí Agro.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> A rota /manual funciona no navegador, no PWA instalado e também 100% offline no aplicativo Android.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Você também pode imprimir ou salvar qualquer bloco do manual em PDF clicando em <em>Imprimir / PDF</em> no topo.</div>
         </div>
       </div>
     </article>
-  
   </main>
 </body>
 </html>
