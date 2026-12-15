@@ -4,14 +4,14 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { BackLink } from '@/components/BackLink'
 
 const BLOCKS = [
-  { id: 'todos', label: '📚 Todos os blocos', href: '/manual-usuario.html' },
-  { id: 'rebanho', label: '🐄 Rebanho', href: '/manual/bloco-rebanho.html' },
-  { id: 'acesso-e-painel', label: '🏡 Acesso e Painel', href: '/manual/bloco-acesso-e-painel.html' },
-  { id: 'leite-lite', label: '🥛 Anota Aí Leite', href: '/manual/bloco-leite-lite.html' },
-  { id: 'leite-e-sanidade', label: '💉 Leite e Sanidade', href: '/manual/bloco-leite-e-sanidade.html' },
-  { id: 'gestao', label: '📊 Gestão', href: '/manual/bloco-gestao.html' },
-  { id: 'motorista-e-laticinio', label: '🚚 Motorista e Laticínio', href: '/manual/bloco-motorista-e-laticinio.html' },
-  { id: 'associacao-e-fornecedor', label: '🤝 Associação e Fornecedor', href: '/manual/bloco-associacao-e-fornecedor.html' },
+  { id: 'todos', label: '📚 Todas as contas', href: '/manual-usuario.html' },
+  { id: 'produtor', label: '🏡 Produtor', href: '/manual/bloco-produtor.html' },
+  { id: 'veterinario', label: '🩺 Veterinário', href: '/manual/bloco-veterinario.html' },
+  { id: 'fornecedor', label: '🏪 Fornecedor', href: '/manual/bloco-fornecedor.html' },
+  { id: 'motorista', label: '🚚 Motorista', href: '/manual/bloco-motorista.html' },
+  { id: 'associacao', label: '🤝 Associação', href: '/manual/bloco-associacao.html' },
+  { id: 'laticinio', label: '🏭 Laticínio', href: '/manual/bloco-laticinio.html' },
+  { id: 'app-android', label: '📱 App Android (Campos)', href: '/manual/campos-editaveis.html' },
 ] as const
 
 export function ManualViewer() {

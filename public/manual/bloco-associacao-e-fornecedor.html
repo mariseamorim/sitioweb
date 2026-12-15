@@ -7,11 +7,11 @@
   <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f6f4; color: #111827; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 18px; }
   .hero { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
   .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #15803d; margin-bottom: 4px; }
   .hero h1 { margin: 0; font-size: 21px; font-weight: 800; color: #111827; }
-  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
+  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; max-width: 720px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn-top { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid #166534; background: #166534; color: #fff; cursor: pointer; }
   .btn-top.outline { background: #fff; color: #166534; }
@@ -24,13 +24,14 @@
   .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
   .badge-step { background: #166534; color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
   .badge-prof { background: #f3f4f6; color: #111827; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .file-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #6b7280; }
+  .file-tag { display: none; }
   .step-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #111827; }
   .summary { margin: 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
   .step-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
-  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  @media (min-width: 860px) { .step-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
   .screen-box { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-  .screen-box img { width: 100%; max-width: 560px; height: auto; display: block; }
+  .screen-box img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(15,23,42,0.10); }
+  .screen-box.mobile img { max-width: 310px; border: 5px solid #1e293b; border-radius: 26px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); }
   .instructions-box h3 { margin: 0 0 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
   .step-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .step-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13.5px; line-height: 1.5; }
@@ -55,12 +56,12 @@
         <div class="hero-kicker">
           <span>🤝 Bloco do Manual</span>
           <span>•</span>
-          <span>Associação &amp; Fornecedor</span>
+          <span>Associação & Fornecedor</span>
           <span>•</span>
-          <span>2 telas reais</span>
+          <span>3 telas reais</span>
         </div>
         <h1>Associação / Cooperativa e Fornecedor de Insumos</h1>
-        <p>Compras coletivas, visitas técnicas, mensalidades e comunicados da associação; ofertas, orçamentos e vendas do fornecedor.</p>
+        <p>Associados, compras coletivas, visitas técnicas e mensalidades da associação; pedidos, estoque baixo de clientes e vendas do fornecedor.</p>
       </div>
       <div class="hero-actions">
         <a href="/manual-usuario.html" class="btn-top outline">📚 Todos os blocos</a>
@@ -70,13 +71,15 @@
     </header>
     <nav class="block-nav" aria-label="Blocos do manual">
       <a href="/manual-usuario.html" class="block-pill">📚 Todos os blocos</a>
+      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill ">🏡 Acesso, Painel, Agenda e TV</a>
       <a href="/manual/bloco-rebanho.html" class="block-pill ">🐄 Rebanho</a>
-      <a href="/manual/bloco-acesso-e-painel.html" class="block-pill ">🏡 Acesso, Painel, Dashboard TV e Ajuda</a>
       <a href="/manual/bloco-leite-lite.html" class="block-pill ">🥛 Anota Aí Leite</a>
-      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill ">💉 Produção de Leite e Sanidade</a>
+      <a href="/manual/bloco-leite-e-sanidade.html" class="block-pill ">💉 Leite e Sanidade</a>
       <a href="/manual/bloco-gestao.html" class="block-pill ">📊 Gestão</a>
       <a href="/manual/bloco-motorista-e-laticinio.html" class="block-pill ">🚚 Motorista e Laticínio</a>
-      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill active">🤝 Associação / Cooperativa e Fornecedor de Insumos</a>
+      <a href="/manual/bloco-associacao-e-fornecedor.html" class="block-pill active">🤝 Associação e Fornecedor</a>
+      <a href="/manual/bloco-veterinario.html" class="block-pill ">🩺 Veterinário / Consultoria</a>
+      <a href="/manual/campos-editaveis.html" class="block-pill">📱 Campos Editáveis (App)</a>
     </nav>
     
     <article class="step-card">
@@ -86,40 +89,35 @@
             <span class="badge-step">Passo 1</span>
             <span class="badge-prof">Associação</span>
           </div>
-          <h2>1. Painel da Associação: Compras Coletivas, Visitas, Mensalidades e Avisos</h2>
-          <p class="summary">Gerencie associados ativos, some pedidos em compras coletivas, agende visitas técnicas e controle mensalidades.</p>
+          <h2>1. Painel da Associação: Associados, Compras Coletivas e Visitas</h2>
+          <p class="summary">Gerencie produtores associados, compras coletivas abertas, comunicados, visitas técnicas, mensalidades e coleta compartilhada.</p>
         </div>
-        <span class="file-tag">public/manual/passo-19-associacao-cooperativa.svg</span>
+        <span class="file-tag">/manual/real/23-associacao-painel.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-19-associacao-cooperativa.svg" alt="Painel da Associação: Compras Coletivas, Visitas, Mensalidades e Avisos" loading="lazy" />
+          <img src="/manual/real/23-associacao-painel.png" alt="1. Painel da Associação: Associados, Compras Coletivas e Visitas" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Use &quot;Convidar produtores&quot; para enviar o link de vínculo da associação pelo WhatsApp.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Abra &quot;Compras coletivas abertas&quot; para reunir os pedidos dos associados em um único lote.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Acompanhe &quot;Visitas técnicas pendentes&quot;, &quot;Comunicados&quot; e &quot;Mensalidades atrasadas&quot;.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Acompanhe nos cartões do topo: <strong>Associados ativos</strong>, <strong>Leite compartilhado</strong>, <strong>Compras coletivas abertas</strong>, <strong>Comunicados</strong>, <strong>Visitas técnicas pendentes</strong> e <strong>Mensalidades atrasadas</strong>.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Use <strong>Convidar produtores (+)</strong> para enviar o convite de vínculo aos produtores da região.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Na lista de associados, clique em <strong>WhatsApp</strong> para contato direto ou gerencie o status de cada propriedade.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Comunicados e avisos da associação aparecem automaticamente no sino do produtor associado.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Comunicados e compras coletivas abertas pela associação aparecem automaticamente para os produtores vinculados.</div>
         </div>
       </div>
     </article>
-  
 
     <article class="step-card">
       <div class="step-head">
@@ -128,40 +126,72 @@
             <span class="badge-step">Passo 2</span>
             <span class="badge-prof">Fornecedor</span>
           </div>
-          <h2>2. Painel do Fornecedor: Orçamentos, Estoque Baixo de Clientes e Vendas</h2>
-          <p class="summary">Veja pedidos novos, identifique clientes com estoque baixo, publique ofertas e acompanhe vendas no mês.</p>
+          <h2>2. Painel do Fornecedor: Pedidos Novos e Clientes Precisando Repor</h2>
+          <p class="summary">Responda cotações de produtores, identifique quem está com estoque baixo e convide novos clientes da região.</p>
         </div>
-        <span class="file-tag">public/manual/passo-20-fornecedor-painel-vendas.svg</span>
+        <span class="file-tag">/manual/real/24-fornecedor-painel.png</span>
       </div>
       <div class="step-grid">
         <div class="screen-box">
-          <img src="/manual/passo-20-fornecedor-painel-vendas.svg" alt="Painel do Fornecedor: Orçamentos, Estoque Baixo de Clientes e Vendas" loading="lazy" />
+          <img src="/manual/real/24-fornecedor-painel.png" alt="2. Painel do Fornecedor: Pedidos Novos e Clientes Precisando Repor" loading="lazy" />
         </div>
         <div class="instructions-box">
           <h3>Passo a passo na tela:</h3>
           <ol class="step-list">
-            
-              <li>
-                <span class="step-num-dot">1</span>
-                <span>Acompanhe em &quot;Pedidos novos&quot; as cotações enviadas pelos produtores e responda pelo app ou WhatsApp.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">2</span>
-                <span>Em &quot;Precisando repor&quot;, veja quais clientes estão com estoque baixo para oferecer reposição.</span>
-              </li>
-            
-              <li>
-                <span class="step-num-dot">3</span>
-                <span>Use &quot;+ Convidar clientes&quot; para fidelizar produtores da região e confira o fechamento em &quot;Vendas no mês&quot;.</span>
-              </li>
-            
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Em <strong>Pedidos novos</strong>, veja as mensagens dos produtores e clique em <strong>Responder</strong>, <strong>WhatsApp</strong> ou <strong>Marcar como atendido</strong>.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Abra <strong>Precisando repor</strong> para ver quais clientes estão com estoque baixo e oferecer reposição proativamente.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Use <strong>Ofertas ativas</strong> para publicar promoções e <strong>+ Convidar clientes</strong> para conectar produtores à sua loja.</span>
+            </li>
           </ol>
-          <div class="tip-box"><strong>💡 Dica prática:</strong> Produtores com estoque baixo na categoria da sua oferta recebem alerta destacando sua promoção.</div>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Use o guia expansível <em>Como usar esta tela</em> no topo sempre que precisar relembrar o fluxo de ofertas e pedidos.</div>
         </div>
       </div>
     </article>
-  
+
+    <article class="step-card">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 3</span>
+            <span class="badge-prof">Fornecedor</span>
+          </div>
+          <h2>3. Relatório de Vendas e Conversão do Fornecedor</h2>
+          <p class="summary">Acompanhe contatos recebidos pelo WhatsApp, vendas fechadas, taxa de conversão e faturamento no período.</p>
+        </div>
+        <span class="file-tag">/manual/real/25-fornecedor-vendas.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="screen-box">
+          <img src="/manual/real/25-fornecedor-vendas.png" alt="3. Relatório de Vendas e Conversão do Fornecedor" loading="lazy" />
+        </div>
+        <div class="instructions-box">
+          <h3>Passo a passo na tela:</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num-dot">1</span>
+              <span>Clique no cartão <strong>Vendas no mês</strong> e escolha o período (<em>Este mês</em>, <em>Mês passado</em>, <em>Este ano</em> ou <em>Outro período</em>).</span>
+            </li>
+            <li>
+              <span class="step-num-dot">2</span>
+              <span>Confira <strong>Contatos pelo WhatsApp</strong>, <strong>Vendas</strong>, <strong>Conversão</strong> e <strong>Valor vendido</strong>.</span>
+            </li>
+            <li>
+              <span class="step-num-dot">3</span>
+              <span>Em <strong>Contatos a confirmar</strong>, marque quais atendimentos viraram venda para alimentar seus indicadores.</span>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Dica prática:</strong> Registrar as vendas fechadas mostra quais ofertas trazem mais retorno na sua região.</div>
+        </div>
+      </div>
+    </article>
   </main>
 </body>
 </html>

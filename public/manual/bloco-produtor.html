@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual da Conta Produtor (Propriedade Rural) — Anota Aí Agro</title>
+  <style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f6f4; color: #111827; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 18px 14px 56px; display: flex; flex-direction: column; gap: 18px; }
+  .hero { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #15803d; margin-bottom: 4px; }
+  .hero h1 { margin: 0; font-size: 21px; font-weight: 800; color: #111827; }
+  .hero p { margin: 6px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; max-width: 720px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-top { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid #166534; background: #166534; color: #fff; cursor: pointer; }
+  .btn-top.outline { background: #fff; color: #166534; }
+  .btn-top:hover { opacity: 0.92; }
+
+  .block-nav { display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px 12px; position: sticky; top: 8px; z-index: 20; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+  .block-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid #e5e7eb; background: #f9fafb; color: #111827; cursor: pointer; }
+  .block-pill.active { background: #166534; border-color: #166534; color: #fff; font-weight: 700; }
+
+  .sub-filter-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px; }
+  .sub-pill { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #d1d5db; background: #fff; color: #374151; cursor: pointer; }
+  .sub-pill.active { background: #15803d; border-color: #15803d; color: #fff; }
+
+  .step-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); page-break-inside: avoid; }
+  .step-card.hidden { display: none; }
+  .step-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 18px; }
+  .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .badge-step { background: #166534; color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+  .badge-prof { background: #f3f4f6; color: #111827; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge-sect { font-size: 12.5px; color: #4b5563; font-weight: 600; }
+  .file-tag { display: none; }
+  .step-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #111827; }
+  .summary { margin: 0; font-size: 13.5px; color: #4b5563; line-height: 1.45; }
+
+  .step-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+  @media (min-width: 960px) { .step-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr); } }
+
+  .mockup-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .mockup-wrap.mobile-wrap { flex-direction: row; align-items: flex-start; justify-content: center; }
+  @media (max-width: 620px) { .mockup-wrap.mobile-wrap { flex-direction: column; align-items: center; } }
+
+  .screen-real { position: relative; width: 100%; background: #fff; border: 1px solid #d1d5db; border-radius: 16px; overflow: visible; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10); }
+  .screen-real img { width: 100%; height: auto; display: block; border-radius: 15px; }
+  .screen-real.phone-real { width: 280px; flex-shrink: 0; background: #0f172a; border: 4px solid #1e293b; border-radius: 24px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); }
+  .screen-real.phone-real img { border-radius: 20px; }
+
+  .hl-box { position: absolute; left: 3%; width: 94%; border: none; background: transparent; pointer-events: none; }
+  .hl-dot { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.30); }
+
+  .callouts-col { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; }
+  .mockup-wrap.mobile-wrap .callouts-col { flex-direction: column; padding-top: 20px; flex: 1; min-width: 175px; }
+  .callout-pill { display: inline-flex; align-items: center; gap: 8px; background: #0f172a; color: #fff; border: 1.5px solid #dc2626; border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; line-height: 1.3; box-shadow: 0 3px 8px rgba(15,23,42,0.12); }
+  .callout-dot { width: 18px; height: 18px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .instructions-box h3 { margin: 0 0 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+  .step-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .step-list li { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13.5px; line-height: 1.48; }
+  .step-num-dot { width: 20px; height: 20px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .tip-box { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.32); border-radius: 12px; padding: 13px; font-size: 13.5px; color: #14532d; line-height: 1.5; }
+
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .hub-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+  .hub-card:hover { border-color: #15803d; box-shadow: 0 6px 16px rgba(21,128,61,0.1); }
+  .hub-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hub-icon { width: 42px; height: 42px; border-radius: 12px; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 21px; }
+  .hub-count { font-size: 11.5px; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 999px; }
+  .hub-card h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: #111827; }
+  .hub-card p { margin: 0; font-size: 13px; color: #4b5563; line-height: 1.45; }
+  .hub-cta { font-size: 13px; font-weight: 700; color: #15803d; }
+  @media print { .hero-actions, .block-nav, .sub-filter-nav { display: none !important; } body { background: #fff; } .step-card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 14px; } .step-card.hidden { display: block !important; } }
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span>🏡 Conta Produtor</span>
+          <span>•</span>
+          <span>Manual do Usuário</span>
+          <span>•</span>
+          <span>19 telas reais</span>
+        </div>
+        <h1>Manual da Conta Produtor (Propriedade Rural)</h1>
+        <p>Todas as telas da fazenda: Acesso, Painel, Agenda, Dashboard TV, Anota Aí Leite (offline/voz), Rebanho, Reprodução, Engorda, Sanidade, Estoque, Ofertas, Financeiro, Relatórios e Usuários.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="/manual-usuario.html" class="btn-top outline">📚 Todas as contas</a>
+        <a href="/ajuda" target="_top" class="btn-top outline">← Voltar para Ajuda</a>
+        <button type="button" class="btn-top" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      </div>
+    </header>
+    <nav class="block-nav" aria-label="Manual por conta">
+      <a href="/manual-usuario.html" class="block-pill">📚 Todas as contas</a>
+      <a href="/manual/bloco-produtor.html" class="block-pill active">🏡 Produtor</a>
+      <a href="/manual/bloco-veterinario.html" class="block-pill ">🩺 Veterinário</a>
+      <a href="/manual/bloco-fornecedor.html" class="block-pill ">🏪 Fornecedor</a>
+      <a href="/manual/bloco-motorista.html" class="block-pill ">🚚 Motorista</a>
+      <a href="/manual/bloco-associacao.html" class="block-pill ">🤝 Associação</a>
+      <a href="/manual/bloco-laticinio.html" class="block-pill ">🏭 Laticínio</a>
+      <a href="/manual/campos-editaveis.html" class="block-pill">📱 App Android (Campos)</a>
+    </nav>
+    <div class="sub-filter-nav" aria-label="Filtrar módulos do Produtor">
+      <button type="button" class="sub-pill active" data-filter="all">Todas as telas (19)</button>
+      <button type="button" class="sub-pill" data-filter="painel">🏡 Acesso, Painel e Agenda</button>
+      <button type="button" class="sub-pill" data-filter="leite">🥛 Leite (Lite & Pro)</button>
+      <button type="button" class="sub-pill" data-filter="rebanho">🐄 Rebanho e Engorda</button>
+      <button type="button" class="sub-pill" data-filter="sanidade">💉 Vacinas e Tratamentos</button>
+      <button type="button" class="sub-pill" data-filter="gestao">📊 Estoque, Caixa e Equipe</button>
+    </div>
+    
+    <article class="step-card" data-cat="painel">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 1</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Acesso</span>
+          </div>
+          <h2>1. Entrar no Sistema (E-mail, Telefone ou Google)</h2>
+          <p class="summary">Acesse sua conta com os mesmos dados no navegador ou no aplicativo Android, com opção de idioma Português ou Español.</p>
+        </div>
+        <span class="file-tag">/manual/real/01-login.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/01-login.png" alt="1. Entrar no Sistema (E-mail, Telefone ou Google)" loading="lazy" />
+            <div class="hl-box" style="top: 38%; height: 14%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 57%; height: 8%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 76%; height: 8%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> E-mail ou telefone e Senha</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Entrar com Google</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Seletor Português / Español</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>E-mail/telefone e Senha</strong>: digite seu acesso cadastrado e toque em <em>Entrar</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Entrar com Google</strong>: acesso rápido com sua conta Google sem precisar digitar senha.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Idioma</strong>: alterne entre <em>Português</em> e <em>Español</em> a qualquer momento.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Depois do primeiro acesso, os módulos offline continuam abrindo e gravando normalmente mesmo sem sinal no curral.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="painel">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 2</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Painel Principal</span>
+          </div>
+          <h2>2. Painel Principal da Propriedade</h2>
+          <p class="summary">Atalhos rápidos para as tarefas do dia, resumo mensal ou anual de leite, financeiro e nascimentos, e sino de pendências.</p>
+        </div>
+        <span class="file-tag">/manual/real/02-painel-produtor.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/02-painel-produtor.png" alt="2. Painel Principal da Propriedade" loading="lazy" />
+            <div class="hl-box" style="top: 32%; height: 16%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 53%; height: 28%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 2%; height: 8%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Atalhos: Leite, Rebanho, Caixa e Estoque</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Resumo mensal / anual</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Sino de alertas pendentes</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>O que você quer fazer?</strong>: abra direto <em>Anotar leite</em>, <em>Cuidar do rebanho</em>, <em>Anotar dinheiro</em> ou <em>Conferir estoque</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Resumo do período</strong>: alterne entre <em>Visão mensal</em> e <em>Visão anual</em> para ver litros, receitas, despesas, saldo e nascimentos.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Sino de alertas</strong>: mostra a quantidade de tarefas e avisos pendentes na propriedade.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> No rodapé do menu lateral, você pode trocar o idioma (Português / Español) ou instalar o aplicativo no celular.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="painel">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 3</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Agenda Diária</span>
+          </div>
+          <h2>3. Agenda de Tarefas (Vacinas, Partos e Diagnósticos)</h2>
+          <p class="summary">Centralize tarefas atrasadas, de hoje e dos próximos dias, marque vacinas aplicadas e envie a lista pelo WhatsApp.</p>
+        </div>
+        <span class="file-tag">/manual/real/03-agenda.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/03-agenda.png" alt="3. Agenda de Tarefas (Vacinas, Partos e Diagnósticos)" loading="lazy" />
+            <div class="hl-box" style="top: 14%; height: 10%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 26%; height: 10%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 42%; height: 26%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Enviar lista pelo WhatsApp</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Filtros: Atrasados, Hoje, Amanhã</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Ações rápidas: Aplicada / Abrir</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Enviar pelo WhatsApp</strong>: compartilhe o resumo das tarefas do dia com a equipe ou veterinário.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Filtros de período</strong>: alterne entre <em>Atrasados</em>, <em>Hoje</em>, <em>Amanhã</em> e <em>Próximos</em>.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Cartões de tarefas</strong>: marque vacinas como aplicadas com um toque ou abra o cadastro correspondente.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> A Agenda é alimentada automaticamente pelos lançamentos de vacinas, coberturas, secagens e tratamentos.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="painel">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 4</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Dashboard TV</span>
+          </div>
+          <h2>4. Dashboard TV (Indicadores e Gráficos)</h2>
+          <p class="summary">Painel executivo completo com gráficos de produção de leite, financeiro e rebanho para escritório ou TV.</p>
+        </div>
+        <span class="file-tag">/manual/real/04-dashboard-tv.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/04-dashboard-tv.png" alt="4. Dashboard TV (Indicadores e Gráficos)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 22%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 54%; height: 36%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Filtros de período no topo</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Cartões de indicadores</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Gráficos de evolução</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Período</strong>: selecione o intervalo para comparar evolução de leite e caixa.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Resumo visual</strong>: acompanhe os principais números da fazenda em uma única tela.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Gráficos</strong>: visualize tendências mensais de produção, receitas e despesas.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Ideal para deixar aberto em monitor ou TV no escritório durante reuniões com a equipe ou consultor.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="painel">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 5</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Ajuda e Suporte</span>
+          </div>
+          <h2>5. Ajuda, Suporte e Acesso ao Manual</h2>
+          <p class="summary">Consulte perguntas frequentes por assunto, abra o manual por perfil e fale com o suporte.</p>
+        </div>
+        <span class="file-tag">/manual/real/05-ajuda.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/05-ajuda.png" alt="5. Ajuda, Suporte e Acesso ao Manual" loading="lazy" />
+            <div class="hl-box" style="top: 14%; height: 14%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 34%; height: 36%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 74%; height: 16%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Atalho para o Manual Ilustrado</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Dúvidas frequentes por módulo</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Contato com suporte</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Manual do usuário</strong>: abra o passo a passo ilustrado separado por perfil.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Perguntas frequentes</strong>: clique em cada tópico para ver respostas rápidas.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Suporte</strong>: fale diretamente com a equipe caso precise de ajuda personalizada.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Em qualquer bloco do manual, clique em <em>Imprimir / Salvar PDF</em> no topo para guardar uma cópia offline.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="leite">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 6</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Anota Aí Leite</span>
+          </div>
+          <h2>6. Anota Aí Leite — Anotar por Digitação ou Voz Offline</h2>
+          <p class="summary">Modo rápido no celular: informe os litros digitando ou falando no microfone, com salvamento automático sem internet.</p>
+        </div>
+        <span class="file-tag">/manual/real/10-lite-anotar.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/10-lite-anotar.png" alt="6. Anota Aí Leite — Anotar por Digitação ou Voz Offline" loading="lazy" />
+            <div class="hl-box" style="top: 15%; height: 7%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 24%; height: 9%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 44%; height: 20%;"><span class="hl-dot">3</span></div>
+            <div class="hl-box" style="top: 87%; height: 9%;"><span class="hl-dot">4</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Abas: Anotar, Histórico, Folha, Nomes</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Seletor de data (Hoje)</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Litros e botão Falar o número</div>
+            <div class="callout-pill"><span class="callout-dot">4</span> Salvamento automático offline</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Navegação rápida</strong>: alterne entre <em>Anotar</em>, <em>Histórico</em>, <em>Folha</em> e <em>Nomes</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Data</strong>: use as setas para voltar ou avançar dias.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Litros / Voz</strong>: digite os litros ou toque em <em>Falar o número</em> (com pacote de voz offline de 32 MB).</div></li>
+            <li><span class="step-num-dot">4</span><div><strong>Salvo</strong>: grava sozinho assim que você para de digitar e envia ao voltar o sinal.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> O selo verde <strong>✓ Tudo enviado</strong> no topo confirma que todas as anotações já estão sincronizadas.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="leite">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 7</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Anota Aí Leite</span>
+          </div>
+          <h2>7. Anota Aí Leite — Histórico, Valor a Receber e Planilha</h2>
+          <p class="summary">Confira o total de litros em 7, 30 ou 90 dias, veja o valor aproximado a receber e baixe a planilha.</p>
+        </div>
+        <span class="file-tag">/manual/real/11-lite-historico.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/11-lite-historico.png" alt="7. Anota Aí Leite — Histórico, Valor a Receber e Planilha" loading="lazy" />
+            <div class="hl-box" style="top: 23%; height: 7%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 31%; height: 25%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 57%; height: 16%;"><span class="hl-dot">3</span></div>
+            <div class="hl-box" style="top: 79%; height: 8%;"><span class="hl-dot">4</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Filtros: 7, 30 ou 90 dias</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Total, Média, Melhor dia e Dias</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Valor aproximado a receber</div>
+            <div class="callout-pill"><span class="callout-dot">4</span> Baixar planilha</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Período</strong>: selecione <em>7 dias</em>, <em>30 dias</em> ou <em>90 dias</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Indicadores do período</strong>: veja total de litros, média diária e melhor dia.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Valor estimado</strong>: calculado automaticamente pelo preço por litro (toque em <em>Alterar</em> para ajustar).</div></li>
+            <li><span class="step-num-dot">4</span><div><strong>Baixar planilha</strong>: exporte suas anotações para conferir a folha do motorista.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Na aba <em>Folha</em> você também pode fotografar a folha do motorista para conferência automática.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="leite">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 8</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Produção de Leite</span>
+          </div>
+          <h2>8. Produção de Leite (Total do Dia ou Por Vaca)</h2>
+          <p class="summary">Lançamento completo no painel da propriedade com controle diário, individual por vaca e alerta de carência.</p>
+        </div>
+        <span class="file-tag">/manual/real/12-producao-leite.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/12-producao-leite.png" alt="8. Produção de Leite (Total do Dia ou Por Vaca)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 20%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 52%; height: 36%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Novo lançamento de leite</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Resumo de litros e faturamento</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Histórico de ordenhas</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Registrar produção</strong>: escolha entre <em>Total do dia</em> ou <em>Por vaca</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Totais do período</strong>: acompanhe litros ordenhados e valor estimado pelo preço configurado.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Lançamentos</strong>: consulte, edite ou filtre registros anteriores.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Vacas em carência de antibiótico exibem aviso automático para evitar contaminação do tanque.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="rebanho">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 9</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Rebanho</span>
+          </div>
+          <h2>9. Cadastro e Controle de Animais</h2>
+          <p class="summary">Consulte, filtre e cadastre animais com foto, brinco, espécie/categoria, raça, nascimento, mãe e situação.</p>
+        </div>
+        <span class="file-tag">/manual/real/06-animais.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/06-animais.png" alt="9. Cadastro e Controle de Animais" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 10%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 24%; height: 12%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 40%; height: 48%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Botão + Novo animal</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Busca e filtros por categoria</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Lista do rebanho e ficha individual</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Novo animal</strong>: cadastre foto, nome, espécie/categoria, raça, sexo, nascimento e brinco.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Busca e filtros</strong>: localize rapidamente por nome, brinco, categoria ou situação.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Ficha do animal</strong>: clique em qualquer animal para ver leite, vacinas, tratamentos e crias.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Ao informar Origem = <em>Nascimento</em>, você vincula a vaca mãe e mantém a árvore genealógica do rebanho.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="rebanho">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 10</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Reprodução</span>
+          </div>
+          <h2>10. Reprodução: Coberturas, IATF e Diagnósticos</h2>
+          <p class="summary">Acompanhe vacas cobertas, prenhas, paridas e vazias e registre inseminações, IATF, monta natural ou repasse.</p>
+        </div>
+        <span class="file-tag">/manual/real/07-reproducao.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/07-reproducao.png" alt="10. Reprodução: Coberturas, IATF e Diagnósticos" loading="lazy" />
+            <div class="hl-box" style="top: 14%; height: 20%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 36%; height: 10%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 50%; height: 38%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Indicadores: IEP, 1ª cria e atraso</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Filtros por status reprodutivo</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Lista e botão Registrar / Diagnóstico</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Resumo reprodutivo</strong>: acompanhe intervalo entre partos, idade na 1ª cria e vacas demorando para criar.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Status</strong>: filtre por <em>Coberta</em>, <em>Prenha</em>, <em>Parida</em>, <em>Vazia</em> ou <em>Perdida</em>.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Registrar cobertura</strong>: informe fêmea, método, touro, raça do touro, data e detalhes do sêmen.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Para dias de toque/ultrassom no curral, use <em>Diagnóstico em lote</em> para marcar Prenha ou Vazia com um toque.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="rebanho">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 11</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Indicadores Zootécnicos</span>
+          </div>
+          <h2>11. Indicadores de Reprodução</h2>
+          <p class="summary">Analise taxa de serviço, taxa de concepção, taxa de prenhez, partos previstos e evolução produtiva.</p>
+        </div>
+        <span class="file-tag">/manual/real/08-reproducao-indicadores.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/08-reproducao-indicadores.png" alt="11. Indicadores de Reprodução" loading="lazy" />
+            <div class="hl-box" style="top: 14%; height: 20%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 36%; height: 14%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 54%; height: 38%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Concepção 12m, Partos 6m e A diagnosticar</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Destaques automáticos</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Índices zootécnicos completos</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Cartões de resumo</strong>: visão imediata da eficiência reprodutiva e vacas aguardando toque.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Destaques</strong>: avisos sobre previsão de partos e variação mensal da produção de leite.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Índices</strong>: Taxa de serviço, Taxa de concepção, Taxa de prenhez, Intervalo entre partos e Dias pós-parto.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Os índices são recalculados automaticamente conforme você lança coberturas, diagnósticos e partos.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="rebanho">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 12</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Recria e Engorda</span>
+          </div>
+          <h2>12. Recria e Engorda (Lotes, Pesagens e Trato)</h2>
+          <p class="summary">Monte lotes por animais cadastrados ou por quantidade, acompanhe ganho de peso, dieta do estoque e trato diário.</p>
+        </div>
+        <span class="file-tag">/manual/real/09-engorda.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/09-engorda.png" alt="12. Recria e Engorda (Lotes, Pesagens e Trato)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 22%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 54%; height: 34%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Criar novo lote (Recria / Engorda)</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Resumo de lotes ativos</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Pesagens, dieta e trato no cocho</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Novo lote</strong>: escolha fase, data de entrada e se acompanha por animal individual ou peso médio.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Acompanhamento</strong>: veja cabeças, peso médio e evolução de cada lote.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Detalhes do lote</strong>: abra um lote para lançar pesagens e consumo diário de ração do Estoque.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Vincule despesas do Financeiro ao lote para acompanhar o custo real por arroba ou por cabeça.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="sanidade">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 13</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Vacinação</span>
+          </div>
+          <h2>13. Vacinação do Rebanho (Individual ou em Lote)</h2>
+          <p class="summary">Agende e aplique vacinas para um animal, rebanho inteiro, categoria ou lote com controle de vencidas.</p>
+        </div>
+        <span class="file-tag">/manual/real/13-vacinacao.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/13-vacinacao.png" alt="13. Vacinação do Rebanho (Individual ou em Lote)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 26%; height: 14%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 44%; height: 44%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Registrar / agendar vacina</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Filtros: Pendente, Aplicada, Vencida</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Histórico com aplicador e lote</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Nova vacina</strong>: aplique para <em>Um animal</em>, <em>Rebanho inteiro</em>, <em>Uma categoria</em> ou <em>Um lote</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Status</strong>: identifique rapidamente vacinas atrasadas ou agendadas.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Registros</strong>: guarda quem aplicou, lote do frasco e fabricante para relatórios.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Vacinas agendadas aparecem automaticamente na <em>Agenda</em> no dia previsto.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="sanidade">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 14</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Tratamentos</span>
+          </div>
+          <h2>14. Tratamentos Veterinários e Carência</h2>
+          <p class="summary">Controle medicamentos aplicados, responsável pelo tratamento e dias de carência de leite e carne.</p>
+        </div>
+        <span class="file-tag">/manual/real/14-tratamentos.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/14-tratamentos.png" alt="14. Tratamentos Veterinários e Carência" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 18%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 50%; height: 38%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Registrar tratamento</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Carência de leite e carne</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Lista de tratamentos ativos</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Novo tratamento</strong>: selecione animal, medicamento, início, fim (opcional) e responsável.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Carências</strong>: informe os dias após o fim do tratamento para bloqueio seguro do leite e abate.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Acompanhamento</strong>: consulte tratamentos em andamento e encerrados com lote e fabricante.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Enquanto a carência do leite estiver ativa, o sistema avisa na tela de ordenha.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="gestao">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 15</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Estoque</span>
+          </div>
+          <h2>15. Estoque de Insumos (Mínimo e Validade)</h2>
+          <p class="summary">Gerencie ração, sal, remédios e vacinas com saldo mínimo, alertas de reposição e validade.</p>
+        </div>
+        <span class="file-tag">/manual/real/15-estoque.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/15-estoque.png" alt="15. Estoque de Insumos (Mínimo e Validade)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 18%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 50%; height: 38%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Cadastrar produto no estoque</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Alertas de estoque baixo</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Entradas e saídas rápidas</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Novo produto</strong>: informe nome, categoria, unidade, quantidade atual, mínimo, preço e validade.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Reposição</strong>: itens abaixo do mínimo ficam em destaque e priorizam ofertas da mesma categoria.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Movimentações</strong>: lance <em>Entrada (comprou)</em> ou <em>Saída (usou)</em> direto no card.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Compras lançadas no Financeiro podem somar automaticamente ao saldo do Estoque.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="gestao">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 16</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Ofertas</span>
+          </div>
+          <h2>16. Ofertas de Fornecedores e Orçamentos</h2>
+          <p class="summary">Veja promoções de fornecedores aprovados da região, peça orçamentos e fale direto no WhatsApp.</p>
+        </div>
+        <span class="file-tag">/manual/real/16-ofertas.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/16-ofertas.png" alt="16. Ofertas de Fornecedores e Orçamentos" loading="lazy" />
+            <div class="hl-box" style="top: 14%; height: 18%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 36%; height: 22%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 62%; height: 28%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Resumo: Ofertas, Pedidos e Estoque baixo</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Ofertas prioritárias da região</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Pedidos, respostas e WhatsApp</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Painel de ofertas</strong>: veja quantas ofertas estão ativas e quais categorias precisam de reposição.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Destaques</strong>: ofertas de categorias com estoque baixo aparecem primeiro.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Meus pedidos</strong>: acompanhe respostas de preço e toque em <em>WhatsApp</em> para fechar.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Quando fechar a compra, marque o pedido como <em>Resolvido</em> para manter sua lista organizada.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="gestao">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 17</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Financeiro</span>
+          </div>
+          <h2>17. Financeiro (Caixa, A Pagar e Resultado)</h2>
+          <p class="summary">Controle entradas, saídas, contas pagas ou a pagar, vínculo com lotes e saldo do período.</p>
+        </div>
+        <span class="file-tag">/manual/real/17-financeiro.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/17-financeiro.png" alt="17. Financeiro (Caixa, A Pagar e Resultado)" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 26%; height: 20%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 50%; height: 38%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Nova entrada ou saída</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Totais: Entradas, Saídas e Saldo</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Extrato de lançamentos</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Lançar movimentação</strong>: informe tipo, categoria, valor, data, status (<em>Já pago / A pagar</em>) e lote.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Resumo do caixa</strong>: filtre por período para conferir o saldo líquido da propriedade.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Histórico</strong>: consulte, filtre ou edite qualquer lançamento do período.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Ao lançar compra de insumo, marque <em>Sim, somar ao estoque</em> para evitar lançar duas vezes.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="gestao">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 18</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Relatórios</span>
+          </div>
+          <h2>18. Relatórios Prontos (PDF e Planilha CSV)</h2>
+          <p class="summary">Gere relatórios de leite, ficha do animal, vacinação, caixa, ficha reprodutiva, partos, inventário e estoque.</p>
+        </div>
+        <span class="file-tag">/manual/real/18-relatorios.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/18-relatorios.png" alt="18. Relatórios Prontos (PDF e Planilha CSV)" loading="lazy" />
+            <div class="hl-box" style="top: 16%; height: 40%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 60%; height: 14%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 76%; height: 12%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Escolha o relatório</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Defina o Período</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Clicar em Ver relatório (PDF/CSV)</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Escolha o relatório</strong>: selecione entre <em>Produção de leite</em>, <em>Ficha do animal</em>, <em>Vacinação</em>, <em>Fluxo de caixa</em>, <em>Ficha reprodutiva</em>, <em>Crias e partos</em>, <em>Inventário</em> ou <em>Estoque</em>.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>O Período</strong>: escolha <em>Este mês</em>, <em>Mês passado</em>, <em>Este ano</em> ou <em>Outro período</em>.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Ver relatório</strong>: visualize na tela e baixe em <strong>PDF</strong> ou planilha <strong>CSV</strong>.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> A <em>Ficha reprodutiva</em> gera uma linha por vaca com DEL, IAs, touro, status e espaço pronto para anotar no curral.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" data-cat="gestao">
+      <div class="step-head">
+        <div>
+          <div class="step-meta">
+            <span class="badge-step">Passo 19</span>
+            <span class="badge-prof">Produtor</span>
+            <span class="badge-sect">Equipe</span>
+          </div>
+          <h2>19. Usuários e Permissões por Módulo</h2>
+          <p class="summary">Cadastre familiares e colaboradores definindo perfil e marcando exatamente quais módulos cada pessoa acessa.</p>
+        </div>
+        <span class="file-tag">/manual/real/19-usuarios.png</span>
+      </div>
+      <div class="step-grid">
+        <div class="mockup-wrap mobile-wrap">
+          <div class="screen-real phone-real">
+            <img src="/manual/real/19-usuarios.png" alt="19. Usuários e Permissões por Módulo" loading="lazy" />
+            <div class="hl-box" style="top: 12%; height: 12%;"><span class="hl-dot">1</span></div>
+            <div class="hl-box" style="top: 28%; height: 20%;"><span class="hl-dot">2</span></div>
+            <div class="hl-box" style="top: 52%; height: 36%;"><span class="hl-dot">3</span></div>
+          </div>
+          <div class="callouts-col">
+            <div class="callout-pill"><span class="callout-dot">1</span> Botão + Novo usuário</div>
+            <div class="callout-pill"><span class="callout-dot">2</span> Perfil e Módulos permitidos</div>
+            <div class="callout-pill"><span class="callout-dot">3</span> Lista da equipe cadastrada</div>
+          </div>
+        </div>
+        <div class="instructions-box">
+          <h3>PASSO A PASSO NA TELA:</h3>
+          <ol class="step-list">
+            <li><span class="step-num-dot">1</span><div><strong>Novo usuário</strong>: preencha nome, telefone ou e-mail e senha inicial.</div></li>
+            <li><span class="step-num-dot">2</span><div><strong>Permissões</strong>: defina o perfil e libere apenas os módulos que a pessoa utiliza.</div></li>
+            <li><span class="step-num-dot">3</span><div><strong>Gestão da equipe</strong>: edite permissões ou desative acessos a qualquer momento.</div></li>
+          </ol>
+          <div class="tip-box">💡 <strong>Dica prática:</strong> Cada pessoa da equipe usa seu próprio login, mantendo o histórico organizado por responsável.</div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    const pills = document.querySelectorAll('.sub-pill[data-filter]');
+    const cards = document.querySelectorAll('.step-card[data-cat]');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-filter');
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        cards.forEach(card => {
+          const match = filter === 'all' || card.getAttribute('data-cat') === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
