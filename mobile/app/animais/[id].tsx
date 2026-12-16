@@ -16,6 +16,7 @@ import { useT } from '@/lib/i18n'
 import { api, NetworkError } from '@/api/client'
 import { useSyncState } from '@/sync'
 import { useVetPanel } from '@/vet/panel'
+import { LotHistoryCard } from '@/ui/lotHistory'
 
 const NEW_FARM = '__nova'
 
@@ -62,6 +63,7 @@ export default function AnimalScreen() {
         {a.observations ? <Text style={{ marginTop: space.sm, color: colors.text }}>{a.observations}</Text> : null}
         {canEdit ? <Button label={t('Editar')} variant="secondary" onPress={() => setEditing(true)} style={{ marginTop: space.md }} /> : null}
       </Card>
+      <LotHistoryCard farmId={farmId} animalId={a.id} />
       {a.gender === 'Fêmea' ? (
         <Card>
           <Text style={{ fontWeight: '700', color: colors.text }}>{t('Reprodução')}</Text>
