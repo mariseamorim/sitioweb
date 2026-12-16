@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireFarmAccess } from '@/lib/auth'
 import { isLotPhase } from '@/lib/lots'
-import { LOT_SELECT, farmAnimals, findLot, parseDay, parseLotSupplies, parseMoney, parsePlanId, parseTarget, serializeLot, setLotSupplies } from '../shared'
+import { todayUTC } from '@/lib/utils'
+import { LOT_SELECT, farmAnimals, moveAnimals, findLot, parseDay, parseLotSupplies, parseMoney, parsePlanId, parseTarget, serializeLot, setLotSupplies } from '../shared'
 
 // PATCH: altera o lote, encerra (endDate) ou reabre (endDate null), põe (addAnimalIds) ou tira (removeAnimalIds) animais
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -68,8 +69,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         await tx.animalWeighing.updateMany({ where: { lotWeighingId: entry.id }, data: { date: startDate } })
       }
     }
-    if (add.length) await tx.animal.updateMany({ where: { id: { in: add } }, data: { lotId: id } })
-    if (remove.length) await tx.animal.updateMany({ where: { id: { in: remove }, lotId: id }, data: { lotId: null } })
+    // Histórico: quem entra sai do lote anterior hoje; quem sai deste lote fica sem lote
+    const today = todayUTC()
+    const current = await tx.lot.findUniqueOrThrow({ where: { id }, select: { name: true } })
+    if (add.length) await moveAnimals(tx, add, { id, name: (data.name as string | undefined) ?? current.name }, today, 'transferido')
+    if (remove.length) {
+      const inLot = (await tx.animal.findMany({ where: { id: { in: remove }, lotId: id }, select: { id: true } })).map((a) => a.id)
+      await moveAnimals(tx, inLot, null, today, 'removido')
+    }
+    // Nome novo do lote vale também para quem está nele
+    if (data.name) await tx.animalLotStay.updateMany({ where: { lotId: id, endDate: null }, data: { lotName: data.name as string } })
     return tx.lot.update({ where: { id }, data, select: LOT_SELECT })
   })
   return NextResponse.json(serializeLot(lot))

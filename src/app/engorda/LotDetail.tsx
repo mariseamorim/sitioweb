@@ -17,6 +17,7 @@ import type { LotPlan } from '@/lib/lotPlans'
 import { LotPerformance } from './LotPerformance'
 import { BalancaIcon, GraoIcon, LapisIcon } from '@/components/ModuleIcons'
 import { PlanSelect } from './Plans'
+import { BelowTargetPanel } from './BelowTarget'
 
 /** Roda uma ação do lote. `onQueued` fecha o formulário quando o pedido ficou na fila do aparelho (não há lote atualizado para mostrar). */
 type Run = (action: () => Promise<Lot | null>, onQueued?: () => void) => Promise<void>
@@ -257,6 +258,7 @@ export function LotDetail({ lot, supplies, herd, lotNames, plans, canEdit, canBr
               </form>
             </section>
           )}
+          {hasAnimals && canEdit && open && <BelowTargetPanel lot={lot} plans={plans} lotNames={lotNames} busy={busy} run={run} onMoved={onReload} />}
           <WeighingHistory lot={lot} canEdit={canEdit} today={today} busy={busy} run={run} />
         </>
       )}
@@ -286,7 +288,7 @@ export function LotDetail({ lot, supplies, herd, lotNames, plans, canEdit, canBr
                   <tbody className="divide-y divide-gray-100">
                     {lot.animals.map((a) => {
                       // Ganho só desde a entrada neste lote (o animal pode ter vindo de outro)
-                      const g = animalGain(a.weighings.filter((w) => w.date >= lot.startDate))
+                      const g = animalGain(a.weighings.filter((w) => w.date >= (a.lotEntry ?? lot.startDate)))
                       return (
                         <tr key={a.id}>
                           <td className="px-3 py-2"><span className="font-semibold text-gray-900">{tag(a)}</span> <span className="text-gray-600">{a.name}</span></td>

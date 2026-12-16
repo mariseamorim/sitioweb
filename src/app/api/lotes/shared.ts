@@ -51,6 +51,8 @@ export const LOT_SELECT = {
     select: {
       id: true, code: true, customCode: true, name: true, gender: true, birthDate: true,
       weighings: { select: { date: true, weight: true }, orderBy: { date: 'asc' as const } },
+      // Quando entrou no lote em que está (a meta do plano conta a partir daí)
+      lotStays: { where: { endDate: null }, select: { startDate: true }, orderBy: { startDate: 'desc' as const }, take: 1 },
       reproductions: {
         select: { id: true, heatDate: true, method: true, coverageDate: true, expectedBirthDate: true, semenBatch: true, bullRegistry: true, inseminator: true, maleName: true, status: true },
         orderBy: { coverageDate: 'desc' as const }, take: 1,
@@ -63,16 +65,18 @@ export const LOT_SELECT = {
 const isoDay = (d: Date) => d.toISOString().slice(0, 10)
 
 type DayOrNull = Date | null
-export function serializeLot<T extends { startDate: Date; endDate: Date | null; weighings: { date: Date }[]; feedings: { date: Date }[]; animals: { birthDate: Date; weighings: { date: Date; weight: number }[]; reproductions: { heatDate: DayOrNull; coverageDate: Date; expectedBirthDate: DayOrNull }[] }[] }>(lot: T) {
+export function serializeLot<T extends { startDate: Date; endDate: Date | null; weighings: { date: Date }[]; feedings: { date: Date }[]; animals: { birthDate: Date; weighings: { date: Date; weight: number }[]; lotStays?: { startDate: Date }[]; reproductions: { heatDate: DayOrNull; coverageDate: Date; expectedBirthDate: DayOrNull }[] }[] }>(lot: T) {
   return {
     ...lot,
     startDate: isoDay(lot.startDate),
     endDate: lot.endDate ? isoDay(lot.endDate) : null,
     weighings: lot.weighings.map((w) => ({ ...w, date: isoDay(w.date) })),
     feedings: lot.feedings.map((f) => ({ ...f, date: isoDay(f.date) })),
-    animals: lot.animals.map((a) => ({
+    animals: lot.animals.map(({ lotStays, ...a }) => ({
       ...a,
       birthDate: isoDay(a.birthDate),
+      /** Entrada no lote (yyyy-mm-dd); null em lotes de antes do histórico */
+      lotEntry: lotStays?.[0] ? isoDay(lotStays[0].startDate) : null,
       weighings: a.weighings.map((w) => ({ ...w, date: isoDay(w.date) })),
       reproductions: a.reproductions.map((r) => ({
         ...r, heatDate: r.heatDate ? isoDay(r.heatDate) : null, coverageDate: isoDay(r.coverageDate), expectedBirthDate: r.expectedBirthDate ? isoDay(r.expectedBirthDate) : null,
@@ -179,6 +183,33 @@ export async function setLotSupplies(tx: Tx, lotId: string, items: LotSupplyInpu
       await tx.supply.update({ where: { id: item.supplyId }, data: { ...(item.packageKg !== undefined && { packageKg: item.packageKg }), ...(item.unitPrice !== undefined && { unitPrice: item.unitPrice }) } })
     }
   }
+}
+
+/** Motivo da saída de um lote, gravado no histórico do animal */
+export type ExitReason = 'transferido' | 'abaixo-da-meta' | 'removido'
+
+/**
+ * Põe os animais no lote `to` (ou tira do lote, com `to` null) e grava o histórico:
+ * fecha a passagem pelo lote anterior com a data e o motivo, e abre a passagem pelo novo.
+ * `details` leva o peso da pesagem e o peso esperado pelo plano de cada animal, quando a saída vem da pesagem.
+ */
+export async function moveAnimals(tx: Tx, animalIds: string[], to: { id: string; name: string } | null, date: Date, reason: ExitReason,
+  details?: Map<string, { weight: number | null; expected: number | null }>) {
+  if (!animalIds.length) return
+  const animals = await tx.animal.findMany({ where: { id: { in: animalIds } }, select: { id: true, lotId: true } })
+  const moving = animals.filter((a) => a.lotId !== (to?.id ?? null))
+  if (!moving.length) return
+  const ids = moving.map((a) => a.id)
+  const open = await tx.animalLotStay.findMany({ where: { animalId: { in: ids }, endDate: null }, select: { id: true, animalId: true } })
+  for (const stay of open) {
+    const d = details?.get(stay.animalId)
+    await tx.animalLotStay.update({
+      where: { id: stay.id },
+      data: { endDate: date, exitReason: to ? reason : 'removido', toLotName: to?.name ?? null, exitWeight: d?.weight ?? null, expectedWeight: d?.expected ?? null },
+    })
+  }
+  if (to) await tx.animalLotStay.createMany({ data: ids.map((animalId) => ({ animalId, lotId: to.id, lotName: to.name, startDate: date })) })
+  await tx.animal.updateMany({ where: { id: { in: ids } }, data: { lotId: to?.id ?? null } })
 }
 
 export async function findLot(id: string, farmId: string) {
