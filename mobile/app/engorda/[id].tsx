@@ -22,6 +22,7 @@ import {
 } from '@/ui/lots'
 import { colors, font, radius, space } from '@/theme'
 import { useT } from '@/lib/i18n'
+import { BelowTargetPanel } from '@/ui/lotHistory'
 
 interface SectionProps { lot: Lot; farmId: string; canEdit: boolean; today: string; fail: (message: string) => void }
 
@@ -113,6 +114,7 @@ export default function LoteScreen() {
       {tab === 'pesagens' ? (
         <>
           {canEdit && open ? <WeighingForm {...props} autoFocus={focus === 'pesar'} /> : null}
+          {hasAnimals && canEdit && open ? <BelowTargetPanel lot={lot} farmId={farmId} /> : null}
           <WeighingHistory {...props} />
         </>
       ) : null}
@@ -478,7 +480,7 @@ function AnimalsSection({ lot, farmId, canEdit, startAdding }: SectionProps & { 
           </View>
           {lot.animals.map(a => {
             // Ganho só desde a entrada neste lote (o animal pode ter vindo de outro)
-            const g = animalGain(a.weighings.filter(w => w.date >= lot.startDate))
+            const g = animalGain(a.weighings.filter(w => w.date >= (a.lotEntry ?? lot.startDate)))
             return (
               <View key={a.id} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>

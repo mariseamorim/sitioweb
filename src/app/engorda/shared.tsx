@@ -34,6 +34,8 @@ export interface LotAnimal {
   birthDate: string
   weighings: { date: string; weight: number }[]
   reproductions: Coverage[]
+  /** Quando entrou neste lote (yyyy-mm-dd); ausente em cópias antigas e em lotes de antes do histórico */
+  lotEntry?: string | null
 }
 export interface Lot {
   id: string

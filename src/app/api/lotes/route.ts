@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireFarmAccess } from '@/lib/auth'
 import { isLotPhase } from '@/lib/lots'
-import { LOT_SELECT, average, farmAnimals, parseAnimalWeights, parseDay, parseLotSupplies, parseMoney, parsePlanId, parseTarget, parseWeighing, serializeLot, setLotSupplies } from './shared'
+import { LOT_SELECT, average, farmAnimals, moveAnimals, parseAnimalWeights, parseDay, parseLotSupplies, parseMoney, parsePlanId, parseTarget, parseWeighing, serializeLot, setLotSupplies } from './shared'
 
 // Lotes de recria e engorda da propriedade (permissão do módulo Animais)
 export async function GET() {
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     await setLotSupplies(tx, lot.id, supplies)
     // Os animais saem do lote em que estavam e entram neste, com o peso de entrada de cada um
     if (animalIds.length) {
-      await tx.animal.updateMany({ where: { id: { in: animalIds } }, data: { lotId: lot.id } })
+      await moveAnimals(tx, animalIds, { id: lot.id, name }, startDate, 'transferido')
       if (weights.size) {
         await tx.animalWeighing.createMany({
           data: [...weights].map(([animalId, weight]) => ({ animalId, weight, date: startDate, lotWeighingId: lot.weighings[0].id })),

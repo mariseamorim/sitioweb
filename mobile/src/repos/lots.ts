@@ -2,12 +2,14 @@
 // A linha de `lots` guarda o lote como a API devolve (supplies, feedings, weighings e animals em JSON);
 // cada escrita aplica a mesma mudança nessa cópia para a tela refletir na hora, mesmo sem internet.
 import * as Crypto from 'expo-crypto'
-import { all, deleteRow, one, parseJson, patchRow, upsert, type Row } from '@/db'
+import { api } from '@/api/client'
+import { all, deleteRow, getCache, one, parseJson, patchRow, setCache, upsert, type Row } from '@/db'
 import { notifyChange } from '@/db/events'
 import { isoDay, todayISO } from '@/lib/format'
 import {
   average, dailySupplyKg, daysOfStock, kgInStockUnit, lotSummary, pricePerKg, stockKg, type Feeding, type Weighing,
 } from '@/lib/lots'
+import type { HistoryEvent, SupplyShare } from '@/lib/lotHistory'
 import type { LotPlan } from '@/lib/lotPlans'
 import { createLocal, currentId, deleteLocal, isLocalId, updateLocal } from '@/sync/local'
 import type { Animal } from './animals'
@@ -36,6 +38,8 @@ export interface LotAnimal {
   birthDate: string
   weighings: { date: string; weight: number }[]
   reproductions: Coverage[]
+  /** Data em que o animal entrou neste lote (pode ser depois do início, quando veio de outro lote) */
+  lotEntry?: string | null
 }
 export type LotWeighing = Weighing & { id: string }
 export type LotFeeding = Feeding & { id: string; supplyId: string | null }
@@ -92,7 +96,7 @@ function toLot(row: Row): Lot {
     supplies: parseJson<LotSupply[]>(row.supplies, []),
     weighings: byDate(parseJson<LotWeighing[]>(row.weighings, []).map(w => ({ ...w, date: isoDay(w.date) }))),
     feedings: byDate(parseJson<LotFeeding[]>(row.feedings, []).map(f => ({ ...f, date: isoDay(f.date) }))),
-    animals: parseJson<LotAnimal[]>(row.animals, []).map(a => ({ ...a, weighings: byDate((a.weighings ?? []).map(w => ({ ...w, date: isoDay(w.date) }))), reproductions: a.reproductions ?? [] })),
+    animals: parseJson<LotAnimal[]>(row.animals, []).map(a => ({ ...a, weighings: byDate((a.weighings ?? []).map(w => ({ ...w, date: isoDay(w.date) }))), reproductions: a.reproductions ?? [], lotEntry: a.lotEntry ? isoDay(a.lotEntry) : null })),
   }
 }
 
@@ -278,7 +282,7 @@ export function patchLot(farmId: string, lot: Lot, patch: LotPatch) {
   const add = (patch.addAnimalIds ?? []).filter(id => !animals.some(a => a.id === id))
   const remove = new Set(patch.removeAnimalIds ?? [])
   if (add.length || remove.size) {
-    const added = add.map(id => one<HerdAnimal>('SELECT * FROM animals WHERE id = ?', [id])).filter((a): a is HerdAnimal => !!a).map(a => lotAnimal(a))
+    const added = add.map(id => one<HerdAnimal>('SELECT * FROM animals WHERE id = ?', [id])).filter((a): a is HerdAnimal => !!a).map(a => ({ ...lotAnimal(a), lotEntry: todayISO() }))
     animals = [...animals.filter(a => !remove.has(a.id)), ...added].sort((a, b) => a.code.localeCompare(b.code))
     row.animals = animals
     if (isLocalId(currentId(lot.id))) {
@@ -301,6 +305,62 @@ export function patchLot(farmId: string, lot: Lot, patch: LotPatch) {
 export function removeLot(farmId: string, lot: Lot) {
   for (const a of lot.animals) patchRow('animals', a.id, { lotId: null })
   deleteLocal({ table: 'lots', farmId, id: lot.id, path: `/api/lotes/${lot.id}` })
+}
+
+// ── Transferência para outro lote (/api/lotes/{id}/transferir) ──────────
+
+export interface TransferItem { id: string; weight?: number | null; expected?: number | null }
+
+/**
+ * Move animais deste lote para outro lote aberto (ex.: quem ficou abaixo da meta na pesagem).
+ * Na cópia local, os animais saem deste lote e entram no outro com a data de entrada; o servidor
+ * guarda no histórico de cada um a data, o motivo, o peso e o peso esperado.
+ */
+export function transferAnimals(farmId: string, lot: Lot, toLotId: string, date: string, items: TransferItem[], reason: 'abaixo-da-meta' | 'transferido' = 'transferido') {
+  const dest = getLot(toLotId)
+  if (!dest || !items.length) return
+  const ids = new Set(items.map(i => i.id))
+  const moving = lot.animals.filter(a => ids.has(a.id))
+  if (!moving.length) return
+  updateLocal({
+    table: 'lots', farmId, id: lot.id, path: `/api/lotes/${lot.id}/transferir`, method: 'POST',
+    body: { toLotId: dest.id, date, reason, animals: items.map(i => ({ id: i.id, weight: i.weight ?? null, expected: i.expected ?? null })) },
+    row: { animals: lot.animals.filter(a => !ids.has(a.id)) },
+  })
+  const arrived = moving.map(a => ({ ...a, lotEntry: date }))
+  patchRow('lots', dest.id, { animals: [...dest.animals.filter(a => !ids.has(a.id)), ...arrived].sort((a, b) => a.code.localeCompare(b.code)) })
+  for (const id of ids) patchRow('animals', id, { lotId: dest.id })
+  notifyChange()
+}
+
+// ── Histórico de recria e engorda do animal (/api/animals/{id}/engorda) ──
+
+export interface AnimalLotStay {
+  lotId: string | null
+  lotName: string
+  phase: string | null
+  startDate: string
+  endDate: string | null
+  lotEndDate?: string | null
+  supplies: SupplyShare[]
+}
+export interface AnimalLotHistory { events: HistoryEvent[]; lots: AnimalLotStay[] }
+
+const historyKey = (farmId: string, animalId: string) => `engorda_animal_${farmId}_${animalId}`
+
+/** Cópia guardada no aparelho (aparece sem internet) */
+export const cachedLotHistory = (farmId: string, animalId: string) => getCache<AnimalLotHistory>(historyKey(farmId, animalId))
+
+/** Busca o histórico no servidor e guarda a cópia; sem internet fica a cópia anterior */
+export async function refreshLotHistory(farmId: string, animalId: string): Promise<AnimalLotHistory | null> {
+  if (isLocalId(animalId)) return null
+  try {
+    const data = await api<AnimalLotHistory>(`/api/animals/${animalId}/engorda`)
+    setCache(historyKey(farmId, animalId), data)
+    return data
+  } catch {
+    return cachedLotHistory(farmId, animalId)
+  }
 }
 
 // ── Pesagens (/api/lotes/{id}/pesagens) ─────────────────────────────────

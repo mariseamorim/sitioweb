@@ -16,6 +16,7 @@ import { useDialog } from '@/components/DialogProvider'
 import { SemSinalIcon, SincronizarIcon, AnimalIcon } from '@/components/ModuleIcons'
 import { AppModal, modalButton } from '@/components/AppModal'
 import { CalfSection } from '@/components/CalfSection'
+import { LotHistorySection } from '@/components/LotHistorySection'
 import { CALF_AT_FOOT_DAYS, animalCategory, animalRuleError, animalToday, CATTLE_BREEDS, canAddCalf, fixedAnimalGender, isBovine } from '@/lib/animalRules'
 import { animalCodes, animalSearchText, searchText } from '@/lib/animalCode'
 import { useSort } from '@/lib/useSort'
@@ -617,6 +618,8 @@ export default function AnimaisPage() {
                   )}
                 </div>
               )}
+
+              <LotHistorySection key={`lotes-${selectedAnimal.id}`} animalId={selectedAnimal.id} farmId={farmId} />
 
               {selectedAnimal.gender === 'Fêmea' && isBovine(selectedAnimal.species) && (
                 <CalfSection key={selectedAnimal.id} mother={selectedAnimal} animals={animals} farmId={farmId} canEdit={canEdit} isOnline={isOnline}

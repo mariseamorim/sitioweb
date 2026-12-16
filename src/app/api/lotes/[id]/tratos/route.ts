@@ -39,7 +39,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     await tx.supply.update({ where: { id: supplyId }, data: { currentQuantity: { decrement: quantity } } })
     await tx.lotFeeding.create({
       data: {
-        lotId: id, supplyId, date, kg: Math.round(kg * 10) / 10, suggestedKg,
+        lotId: id, supplyId, date, kg: Math.round(kg * 10) / 10, suggestedKg, percent: item.percent,
         cost: perKg !== null ? Math.round(kg * perKg * 100) / 100 : null, movementId: movement.id,
       },
     })
